@@ -1,0 +1,377 @@
+{
+  "feature": "lan-reachability",
+  "ok": true,
+  "started_at": "2026-12-01T16:00:38+02:00",
+  "finished_at": "2026-12-01T16:02:52+02:00",
+  "checks": [
+    {
+      "check": "PC1 uses 192.168.1.2/24 with gateway 192.168.1.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC2 uses 192.168.2.2/24 with gateway 192.168.2.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC3 uses 192.168.3.2/24 with gateway 192.168.3.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC4 uses 192.168.4.2/24 with gateway 192.168.4.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC5 uses 192.168.5.2/24 with gateway 192.168.5.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC6 uses 192.168.6.2/24 with gateway 192.168.6.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC7 uses 192.168.7.2/24 with gateway 192.168.7.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC8 uses 192.168.8.2/24 with gateway 192.168.8.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC9 uses 192.168.9.2/24 with gateway 192.168.9.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC1 ping 192.168.2.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC1 ping 192.168.3.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC1 ping 192.168.4.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC1 ping 192.168.5.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC1 ping 192.168.6.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC1 ping 192.168.7.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC1 ping 192.168.8.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC1 ping 192.168.9.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC2 ping 192.168.3.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC2 ping 192.168.4.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC2 ping 192.168.5.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC2 ping 192.168.6.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC2 ping 192.168.7.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC2 ping 192.168.8.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC2 ping 192.168.9.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC3 ping 192.168.4.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC3 ping 192.168.5.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC3 ping 192.168.6.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC3 ping 192.168.7.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC3 ping 192.168.8.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC3 ping 192.168.9.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC4 ping 192.168.5.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC4 ping 192.168.6.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC4 ping 192.168.7.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC4 ping 192.168.8.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC4 ping 192.168.9.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC5 ping 192.168.6.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC5 ping 192.168.7.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC5 ping 192.168.8.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC5 ping 192.168.9.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC6 ping 192.168.7.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC6 ping 192.168.8.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC6 ping 192.168.9.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC7 ping 192.168.8.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC7 ping 192.168.9.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "PC8 ping 192.168.9.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    }
+  ]
+}

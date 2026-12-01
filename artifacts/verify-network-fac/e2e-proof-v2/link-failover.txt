@@ -1,0 +1,263 @@
+===== R1 | show ip route ospf json | 2026-12-01T15:53:30+02:00 =====
+show ip route ospf json
+{"1.1.1.1/32":[{"prefix":"1.1.1.1/32","prefixLen":32,"protocol":"ospf","vrfId":0,"vrfName":"default","distance":110,"metric":0,"table":254,"internalStatus":0,"internalFlags":0,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":24,"uptime":"00:04:12","nexthops":[{"flags":3,"fib":true,"directlyConnected":true,"interfaceIndex":1,"interfaceName":"lo","active":true,"weight":1}]}]
+,"2.2.2.2/32":[{"prefix":"2.2.2.2/32","prefixLen":32,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":10,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:47","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"3.3.3.3/32":[{"prefix":"3.3.3.3/32","prefixLen":32,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":10,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:40","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"4.4.4.4/32":[{"prefix":"4.4.4.4/32","prefixLen":32,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":20,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:44","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"5.5.5.5/32":[{"prefix":"5.5.5.5/32","prefixLen":32,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":30,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:37","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"6.6.6.6/32":[{"prefix":"6.6.6.6/32","prefixLen":32,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":30,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:40","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"7.7.7.7/32":[{"prefix":"7.7.7.7/32","prefixLen":32,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":20,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:28","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"8.8.8.8/32":[{"prefix":"8.8.8.8/32","prefixLen":32,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":30,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:28","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"9.9.9.9/32":[{"prefix":"9.9.9.9/32","prefixLen":32,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":30,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:28","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"10.0.12.0/30":[{"prefix":"10.0.12.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","distance":110,"metric":10,"table":254,"internalStatus":0,"internalFlags":0,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":22,"uptime":"00:04:12","nexthops":[{"flags":3,"fib":true,"directlyConnected":true,"interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"10.0.13.0/30":[{"prefix":"10.0.13.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","distance":110,"metric":10,"table":254,"internalStatus":0,"internalFlags":0,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":23,"uptime":"00:04:12","nexthops":[{"flags":3,"fib":true,"directlyConnected":true,"interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"10.0.23.0/30":[{"prefix":"10.0.23.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":20,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":2,"internalNextHopActiveNum":2,"nexthopGroupId":36,"installedNexthopGroupId":36,"uptime":"00:03:28","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1},{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"10.0.24.0/30":[{"prefix":"10.0.24.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":20,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:47","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"10.0.37.0/30":[{"prefix":"10.0.37.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":20,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:40","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"10.0.45.0/30":[{"prefix":"10.0.45.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":30,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:44","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"10.0.46.0/30":[{"prefix":"10.0.46.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":30,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:44","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"10.0.56.0/30":[{"prefix":"10.0.56.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":40,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:40","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"10.0.78.0/30":[{"prefix":"10.0.78.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":30,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:28","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"10.0.79.0/30":[{"prefix":"10.0.79.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":30,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:28","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"10.0.89.0/30":[{"prefix":"10.0.89.0/30","prefixLen":30,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":40,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:28","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"192.168.1.0/24":[{"prefix":"192.168.1.0/24","prefixLen":24,"protocol":"ospf","vrfId":0,"vrfName":"default","distance":110,"metric":10,"table":254,"internalStatus":0,"internalFlags":0,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":21,"uptime":"00:04:12","nexthops":[{"flags":3,"fib":true,"directlyConnected":true,"interfaceIndex":134,"interfaceName":"eth0","active":true,"weight":1}]}]
+,"192.168.2.0/24":[{"prefix":"192.168.2.0/24","prefixLen":24,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":20,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:47","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"192.168.3.0/24":[{"prefix":"192.168.3.0/24","prefixLen":24,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":20,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:40","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"192.168.4.0/24":[{"prefix":"192.168.4.0/24","prefixLen":24,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":30,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:44","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"192.168.5.0/24":[{"prefix":"192.168.5.0/24","prefixLen":24,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":40,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:37","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"192.168.6.0/24":[{"prefix":"192.168.6.0/24","prefixLen":24,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":40,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":30,"installedNexthopGroupId":30,"uptime":"00:03:40","nexthops":[{"flags":3,"fib":true,"ip":"10.0.12.2","afi":"ipv4","interfaceIndex":135,"interfaceName":"eth1","active":true,"weight":1}]}]
+,"192.168.7.0/24":[{"prefix":"192.168.7.0/24","prefixLen":24,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":30,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:28","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"192.168.8.0/24":[{"prefix":"192.168.8.0/24","prefixLen":24,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":40,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:28","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+,"192.168.9.0/24":[{"prefix":"192.168.9.0/24","prefixLen":24,"protocol":"ospf","vrfId":0,"vrfName":"default","selected":true,"destSelected":true,"distance":110,"metric":40,"installed":true,"table":254,"internalStatus":16,"internalFlags":8,"internalNextHopNum":1,"internalNextHopActiveNum":1,"nexthopGroupId":35,"installedNexthopGroupId":35,"uptime":"00:03:28","nexthops":[{"flags":3,"fib":true,"ip":"10.0.13.2","afi":"ipv4","interfaceIndex":136,"interfaceName":"eth2","active":true,"weight":1}]}]
+}
+R1#
+
+===== PC1 | ping 192.168.2.2 -c 3 | 2026-12-01T15:53:34+02:00 =====
+ping 192.168.2.2 -c 3
+
+84 bytes from 192.168.2.2 icmp_seq=1 ttl=62 time=16.592 ms
+84 bytes from 192.168.2.2 icmp_seq=2 ttl=62 time=14.733 ms
+84 bytes from 192.168.2.2 icmp_seq=3 ttl=62 time=2.451 ms
+
+PC1>
+
+===== R1 | configure terminal | 2026-12-01T15:53:34+02:00 =====
+configure terminal
+R1(config)#
+
+===== R1 | interface eth1 | 2026-12-01T15:53:34+02:00 =====
+interface eth1
+R1(config-if)#
+
+===== R1 | shutdown | 2026-12-01T15:53:34+02:00 =====
+shutdown
+R1(config-if)#
+
+===== R1 | end | 2026-12-01T15:53:34+02:00 =====
+end
+R1#
+
+===== R2 | configure terminal | 2026-12-01T15:53:34+02:00 =====
+configure terminal
+R2(config)#
+
+===== R2 | interface eth1 | 2026-12-01T15:53:34+02:00 =====
+interface eth1
+R2(config-if)#
+
+===== R2 | shutdown | 2026-12-01T15:53:34+02:00 =====
+shutdown
+R2(config-if)#
+
+===== R2 | end | 2026-12-01T15:53:34+02:00 =====
+end
+R2#
+
+===== R1 | show ip ospf neighbor | 2026-12-01T15:53:34+02:00 =====
+show ip ospf neighbor
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+3.3.3.3           1 Full/-          3m49s             30.396s 10.0.13.2       eth2:10.0.13.1                       1     0     0
+
+R1#
+
+===== R1 | show ip route ospf | 2026-12-01T15:53:34+02:00 =====
+show ip route ospf
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+O   1.1.1.1/32 [110/0] is directly connected, lo, weight 1, 00:04:16
+O>* 2.2.2.2/32 [110/20] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 3.3.3.3/32 [110/10] via 10.0.13.2, eth2, weight 1, 00:03:44
+O>* 4.4.4.4/32 [110/30] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 5.5.5.5/32 [110/40] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 6.6.6.6/32 [110/40] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 7.7.7.7/32 [110/20] via 10.0.13.2, eth2, weight 1, 00:03:32
+O>* 8.8.8.8/32 [110/30] via 10.0.13.2, eth2, weight 1, 00:03:32
+O>* 9.9.9.9/32 [110/30] via 10.0.13.2, eth2, weight 1, 00:03:32
+O   10.0.13.0/30 [110/10] is directly connected, eth2, weight 1, 00:04:16
+O>  10.0.23.0/30 [110/20] via 10.0.12.2, eth1 inactive, weight 1, 00:00:00
+  *                       via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 10.0.24.0/30 [110/30] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 10.0.37.0/30 [110/20] via 10.0.13.2, eth2, weight 1, 00:03:44
+O>* 10.0.45.0/30 [110/40] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 10.0.46.0/30 [110/40] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 10.0.56.0/30 [110/50] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 10.0.78.0/30 [110/30] via 10.0.13.2, eth2, weight 1, 00:03:32
+O>* 10.0.79.0/30 [110/30] via 10.0.13.2, eth2, weight 1, 00:03:32
+O>* 10.0.89.0/30 [110/40] via 10.0.13.2, eth2, weight 1, 00:03:32
+O   192.168.1.0/24 [110/10] is directly connected, eth0, weight 1, 00:04:16
+O>* 192.168.2.0/24 [110/30] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 192.168.3.0/24 [110/20] via 10.0.13.2, eth2, weight 1, 00:03:44
+O>* 192.168.4.0/24 [110/40] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 192.168.5.0/24 [110/50] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 192.168.6.0/24 [110/50] via 10.0.13.2, eth2, weight 1, 00:00:00
+O>* 192.168.7.0/24 [110/30] via 10.0.13.2, eth2, weight 1, 00:03:32
+O>* 192.168.8.0/24 [110/40] via 10.0.13.2, eth2, weight 1, 00:03:32
+O>* 192.168.9.0/24 [110/40] via 10.0.13.2, eth2, weight 1, 00:03:32
+R1#
+
+===== R1 | show ip ospf database | 2026-12-01T15:53:34+02:00 =====
+show ip ospf database
+
+       OSPF Router with ID (1.1.1.1)
+
+                Router Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+1.1.1.1        1.1.1.1            0 0x80000009 0x72dd 4
+2.2.2.2        2.2.2.2            2 0x80000009 0x2b03 4
+3.3.3.3        3.3.3.3          200 0x80000008 0xa61b 6
+
+                Summary Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+4.4.4.4        2.2.2.2          229 0x80000001 0xda60 4.4.4.4/32
+5.5.5.5        2.2.2.2          222 0x80000001 0x111c 5.5.5.5/32
+6.6.6.6        2.2.2.2          224 0x80000001 0xe246 6.6.6.6/32
+7.7.7.7        3.3.3.3          213 0x80000001 0x32f8 7.7.7.7/32
+8.8.8.8        3.3.3.3          213 0x80000001 0x68b4 8.8.8.8/32
+9.9.9.9        3.3.3.3          213 0x80000001 0x3ade 9.9.9.9/32
+10.0.24.0      2.2.2.2          244 0x80000001 0xf536 10.0.24.0/30
+10.0.37.0      3.3.3.3          240 0x80000001 0x48d2 10.0.37.0/30
+10.0.45.0      2.2.2.2          229 0x80000001 0x729a 10.0.45.0/30
+10.0.46.0      2.2.2.2          229 0x80000001 0x67a4 10.0.46.0/30
+10.0.56.0      2.2.2.2          224 0x80000001 0x5d9a 10.0.56.0/30
+10.0.78.0      3.3.3.3          213 0x80000001 0xe7ff 10.0.78.0/30
+10.0.79.0      3.3.3.3          213 0x80000001 0xdc0a 10.0.79.0/30
+10.0.89.0      3.3.3.3          213 0x80000001 0xd2ff 10.0.89.0/30
+192.168.4.0    2.2.2.2          229 0x80000001 0x1ab9 192.168.4.0/24
+192.168.5.0    2.2.2.2          222 0x80000001 0x7355 192.168.5.0/24
+192.168.6.0    2.2.2.2          224 0x80000001 0x685f 192.168.6.0/24
+192.168.7.0    3.3.3.3          213 0x80000001 0xdaf1 192.168.7.0/24
+192.168.8.0    3.3.3.3          213 0x80000001 0x348d 192.168.8.0/24
+192.168.9.0    3.3.3.3          213 0x80000001 0x2997 192.168.9.0/24
+
+
+R1#
+
+===== PC1 | ping 192.168.2.2 -c 3 | 2026-12-01T15:53:38+02:00 =====
+ping 192.168.2.2 -c 3
+
+84 bytes from 192.168.2.2 icmp_seq=1 ttl=61 time=8.851 ms
+84 bytes from 192.168.2.2 icmp_seq=2 ttl=61 time=9.447 ms
+84 bytes from 192.168.2.2 icmp_seq=3 ttl=61 time=8.641 ms
+
+PC1>
+
+===== R1 | configure terminal | 2026-12-01T15:53:38+02:00 =====
+configure terminal
+R1(config)#
+
+===== R1 | interface eth1 | 2026-12-01T15:53:38+02:00 =====
+interface eth1
+R1(config-if)#
+
+===== R1 | no shutdown | 2026-12-01T15:53:38+02:00 =====
+no shutdown
+R1(config-if)#
+
+===== R1 | end | 2026-12-01T15:53:38+02:00 =====
+end
+R1#
+
+===== R2 | configure terminal | 2026-12-01T15:53:38+02:00 =====
+configure terminal
+R2(config)#
+
+===== R2 | interface eth1 | 2026-12-01T15:53:38+02:00 =====
+interface eth1
+R2(config-if)#
+
+===== R2 | no shutdown | 2026-12-01T15:53:38+02:00 =====
+no shutdown
+R2(config-if)#
+
+===== R2 | end | 2026-12-01T15:53:38+02:00 =====
+end
+R2#
+
+===== R1 | show ip ospf neighbor | 2026-12-01T15:53:48+02:00 =====
+show ip ospf neighbor
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+3.3.3.3           1 Full/-          4m03s             36.936s 10.0.13.2       eth2:10.0.13.1                       1     0     0
+2.2.2.2           1 Full/-          0.180s            30.030s 10.0.12.2       eth1:10.0.12.1                       1     0     0
+
+R1#
+
+===== R1 | show ip route ospf | 2026-12-01T15:53:48+02:00 =====
+show ip route ospf
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+O   1.1.1.1/32 [110/0] is directly connected, lo, weight 1, 00:04:30
+O>* 2.2.2.2/32 [110/10] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 3.3.3.3/32 [110/10] via 10.0.13.2, eth2, weight 1, 00:03:58
+O>* 4.4.4.4/32 [110/20] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 5.5.5.5/32 [110/30] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 6.6.6.6/32 [110/30] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 7.7.7.7/32 [110/20] via 10.0.13.2, eth2, weight 1, 00:03:46
+O>* 8.8.8.8/32 [110/30] via 10.0.13.2, eth2, weight 1, 00:03:46
+O>* 9.9.9.9/32 [110/30] via 10.0.13.2, eth2, weight 1, 00:03:46
+O   10.0.12.0/30 [110/10] is directly connected, eth1, weight 1, 00:00:11
+O   10.0.13.0/30 [110/10] is directly connected, eth2, weight 1, 00:04:30
+O>* 10.0.23.0/30 [110/20] via 10.0.12.2, eth1, weight 1, 00:00:01
+  *                       via 10.0.13.2, eth2, weight 1, 00:00:01
+O>* 10.0.24.0/30 [110/20] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 10.0.37.0/30 [110/20] via 10.0.13.2, eth2, weight 1, 00:03:58
+O>* 10.0.45.0/30 [110/30] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 10.0.46.0/30 [110/30] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 10.0.56.0/30 [110/40] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 10.0.78.0/30 [110/30] via 10.0.13.2, eth2, weight 1, 00:03:46
+O>* 10.0.79.0/30 [110/30] via 10.0.13.2, eth2, weight 1, 00:03:46
+O>* 10.0.89.0/30 [110/40] via 10.0.13.2, eth2, weight 1, 00:03:46
+O   192.168.1.0/24 [110/10] is directly connected, eth0, weight 1, 00:04:30
+O>* 192.168.2.0/24 [110/20] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 192.168.3.0/24 [110/20] via 10.0.13.2, eth2, weight 1, 00:03:58
+O>* 192.168.4.0/24 [110/30] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 192.168.5.0/24 [110/40] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 192.168.6.0/24 [110/40] via 10.0.12.2, eth1, weight 1, 00:00:01
+O>* 192.168.7.0/24 [110/30] via 10.0.13.2, eth2, weight 1, 00:03:46
+O>* 192.168.8.0/24 [110/40] via 10.0.13.2, eth2, weight 1, 00:03:46
+O>* 192.168.9.0/24 [110/40] via 10.0.13.2, eth2, weight 1, 00:03:46
+R1#
+
+===== PC1 | ping 192.168.2.2 -c 3 | 2026-12-01T15:53:51+02:00 =====
+ping 192.168.2.2 -c 3
+
+84 bytes from 192.168.2.2 icmp_seq=1 ttl=62 time=15.015 ms
+84 bytes from 192.168.2.2 icmp_seq=2 ttl=62 time=2.634 ms
+84 bytes from 192.168.2.2 icmp_seq=3 ttl=62 time=21.629 ms
+
+PC1>

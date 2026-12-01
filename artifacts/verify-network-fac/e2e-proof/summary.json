@@ -1,0 +1,40 @@
+{
+  "run_id": "e2e-proof",
+  "artifacts": "C:/Users/kerol/Desktop/fac_projects/network_project/artifacts/verify-network-fac/e2e-proof",
+  "doctor_healthy": true,
+  "features": {
+    "ospf-multi-area": {
+      "ok": false,
+      "passed": 46,
+      "failed": [
+        "R2 LSDB lists Summary Net Link States",
+        "R3 LSDB lists Summary Net Link States",
+        "R1 LSDB lists Summary Net Link States",
+        "R4 LSDB lists Summary Net Link States",
+        "R5 LSDB lists Summary Net Link States",
+        "R6 LSDB lists Summary Net Link States",
+        "R7 LSDB lists Summary Net Link States",
+        "R8 LSDB lists Summary Net Link States",
+        "R9 LSDB lists Summary Net Link States"
+      ]
+    },
+    "lan-reachability": {
+      "ok": true,
+      "passed": 30,
+      "failed": []
+    },
+    "link-failover": {
+      "ok": true,
+      "passed": 6,
+      "failed": []
+    },
+    "persistence": {
+      "ok": false,
+      "passed": 24,
+      "failed": [
+        "after restart PC1 ping 192.168.9.2 has 0% loss"
+      ]
+    }
+  },
+  "ok": false
+}

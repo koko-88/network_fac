@@ -1,0 +1,449 @@
+===== PC1 | show ip | 2026-12-01T16:00:38+02:00 =====
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.1.2/24
+GATEWAY     : 192.168.1.1
+DNS         : 
+MAC         : 00:50:79:66:68:00
+LPORT       : 20002
+RHOST:PORT  : 127.0.0.1:20003
+MTU         : 1500
+
+PC1>
+
+===== PC2 | show ip | 2026-12-01T16:00:38+02:00 =====
+show ip
+
+NAME        : PC2[1]
+IP/MASK     : 192.168.2.2/24
+GATEWAY     : 192.168.2.1
+DNS         : 
+MAC         : 00:50:79:66:68:01
+LPORT       : 20042
+RHOST:PORT  : 127.0.0.1:20043
+MTU         : 1500
+
+PC2>
+
+===== PC3 | show ip | 2026-12-01T16:00:38+02:00 =====
+show ip
+
+NAME        : PC3[1]
+IP/MASK     : 192.168.3.2/24
+GATEWAY     : 192.168.3.1
+DNS         : 
+MAC         : 00:50:79:66:68:02
+LPORT       : 20044
+RHOST:PORT  : 127.0.0.1:20045
+MTU         : 1500
+
+PC3>
+
+===== PC4 | show ip | 2026-12-01T16:00:38+02:00 =====
+show ip
+
+NAME        : PC4[1]
+IP/MASK     : 192.168.4.2/24
+GATEWAY     : 192.168.4.1
+DNS         : 
+MAC         : 00:50:79:66:68:03
+LPORT       : 20046
+RHOST:PORT  : 127.0.0.1:20047
+MTU         : 1500
+
+PC4>
+
+===== PC5 | show ip | 2026-12-01T16:00:38+02:00 =====
+show ip
+
+NAME        : PC5[1]
+IP/MASK     : 192.168.5.2/24
+GATEWAY     : 192.168.5.1
+DNS         : 
+MAC         : 00:50:79:66:68:04
+LPORT       : 20048
+RHOST:PORT  : 127.0.0.1:20049
+MTU         : 1500
+
+PC5>
+
+===== PC6 | show ip | 2026-12-01T16:00:39+02:00 =====
+show ip
+
+NAME        : PC6[1]
+IP/MASK     : 192.168.6.2/24
+GATEWAY     : 192.168.6.1
+DNS         : 
+MAC         : 00:50:79:66:68:05
+LPORT       : 20050
+RHOST:PORT  : 127.0.0.1:20051
+MTU         : 1500
+
+PC6>
+
+===== PC7 | show ip | 2026-12-01T16:00:39+02:00 =====
+show ip
+
+NAME        : PC7[1]
+IP/MASK     : 192.168.7.2/24
+GATEWAY     : 192.168.7.1
+DNS         : 
+MAC         : 00:50:79:66:68:06
+LPORT       : 20052
+RHOST:PORT  : 127.0.0.1:20053
+MTU         : 1500
+
+PC7>
+
+===== PC8 | show ip | 2026-12-01T16:00:39+02:00 =====
+show ip
+
+NAME        : PC8[1]
+IP/MASK     : 192.168.8.2/24
+GATEWAY     : 192.168.8.1
+DNS         : 
+MAC         : 00:50:79:66:68:07
+LPORT       : 20054
+RHOST:PORT  : 127.0.0.1:20055
+MTU         : 1500
+
+PC8>
+
+===== PC9 | show ip | 2026-12-01T16:00:39+02:00 =====
+show ip
+
+NAME        : PC9[1]
+IP/MASK     : 192.168.9.2/24
+GATEWAY     : 192.168.9.1
+DNS         : 
+MAC         : 00:50:79:66:68:08
+LPORT       : 20056
+RHOST:PORT  : 127.0.0.1:20057
+MTU         : 1500
+
+PC9>
+
+===== PC1 | ping 192.168.2.2 -c 3 | 2026-12-01T16:00:42+02:00 =====
+ping 192.168.2.2 -c 3
+
+84 bytes from 192.168.2.2 icmp_seq=1 ttl=62 time=26.451 ms
+84 bytes from 192.168.2.2 icmp_seq=2 ttl=62 time=3.855 ms
+84 bytes from 192.168.2.2 icmp_seq=3 ttl=62 time=6.596 ms
+
+PC1>
+
+===== PC1 | ping 192.168.3.2 -c 3 | 2026-12-01T16:00:45+02:00 =====
+ping 192.168.3.2 -c 3
+
+84 bytes from 192.168.3.2 icmp_seq=1 ttl=62 time=17.655 ms
+84 bytes from 192.168.3.2 icmp_seq=2 ttl=62 time=4.334 ms
+84 bytes from 192.168.3.2 icmp_seq=3 ttl=62 time=9.548 ms
+
+PC1>
+
+===== PC1 | ping 192.168.4.2 -c 3 | 2026-12-01T16:00:48+02:00 =====
+ping 192.168.4.2 -c 3
+
+84 bytes from 192.168.4.2 icmp_seq=1 ttl=61 time=12.509 ms
+84 bytes from 192.168.4.2 icmp_seq=2 ttl=61 time=8.136 ms
+84 bytes from 192.168.4.2 icmp_seq=3 ttl=61 time=16.308 ms
+
+PC1>
+
+===== PC1 | ping 192.168.5.2 -c 3 | 2026-12-01T16:00:51+02:00 =====
+ping 192.168.5.2 -c 3
+
+84 bytes from 192.168.5.2 icmp_seq=1 ttl=60 time=11.370 ms
+84 bytes from 192.168.5.2 icmp_seq=2 ttl=60 time=5.474 ms
+84 bytes from 192.168.5.2 icmp_seq=3 ttl=60 time=12.937 ms
+
+PC1>
+
+===== PC1 | ping 192.168.6.2 -c 3 | 2026-12-01T16:00:54+02:00 =====
+ping 192.168.6.2 -c 3
+
+84 bytes from 192.168.6.2 icmp_seq=1 ttl=60 time=15.181 ms
+84 bytes from 192.168.6.2 icmp_seq=2 ttl=60 time=5.820 ms
+84 bytes from 192.168.6.2 icmp_seq=3 ttl=60 time=23.386 ms
+
+PC1>
+
+===== PC1 | ping 192.168.7.2 -c 3 | 2026-12-01T16:00:57+02:00 =====
+ping 192.168.7.2 -c 3
+
+84 bytes from 192.168.7.2 icmp_seq=1 ttl=61 time=34.159 ms
+84 bytes from 192.168.7.2 icmp_seq=2 ttl=61 time=9.507 ms
+84 bytes from 192.168.7.2 icmp_seq=3 ttl=61 time=27.028 ms
+
+PC1>
+
+===== PC1 | ping 192.168.8.2 -c 3 | 2026-12-01T16:01:00+02:00 =====
+ping 192.168.8.2 -c 3
+
+84 bytes from 192.168.8.2 icmp_seq=1 ttl=60 time=28.656 ms
+84 bytes from 192.168.8.2 icmp_seq=2 ttl=60 time=12.794 ms
+84 bytes from 192.168.8.2 icmp_seq=3 ttl=60 time=18.528 ms
+
+PC1>
+
+===== PC1 | ping 192.168.9.2 -c 3 | 2026-12-01T16:01:04+02:00 =====
+ping 192.168.9.2 -c 3
+
+84 bytes from 192.168.9.2 icmp_seq=1 ttl=60 time=8.040 ms
+84 bytes from 192.168.9.2 icmp_seq=2 ttl=60 time=18.406 ms
+84 bytes from 192.168.9.2 icmp_seq=3 ttl=60 time=12.021 ms
+
+PC1>
+
+===== PC2 | ping 192.168.3.2 -c 3 | 2026-12-01T16:01:08+02:00 =====
+ping 192.168.3.2 -c 3
+
+84 bytes from 192.168.3.2 icmp_seq=1 ttl=62 time=4.375 ms
+84 bytes from 192.168.3.2 icmp_seq=2 ttl=62 time=6.112 ms
+84 bytes from 192.168.3.2 icmp_seq=3 ttl=62 time=14.559 ms
+
+PC2>
+
+===== PC2 | ping 192.168.4.2 -c 3 | 2026-12-01T16:01:11+02:00 =====
+ping 192.168.4.2 -c 3
+
+84 bytes from 192.168.4.2 icmp_seq=1 ttl=62 time=6.090 ms
+84 bytes from 192.168.4.2 icmp_seq=2 ttl=62 time=6.315 ms
+84 bytes from 192.168.4.2 icmp_seq=3 ttl=62 time=14.143 ms
+
+PC2>
+
+===== PC2 | ping 192.168.5.2 -c 3 | 2026-12-01T16:01:14+02:00 =====
+ping 192.168.5.2 -c 3
+
+84 bytes from 192.168.5.2 icmp_seq=1 ttl=61 time=10.355 ms
+84 bytes from 192.168.5.2 icmp_seq=2 ttl=61 time=3.522 ms
+84 bytes from 192.168.5.2 icmp_seq=3 ttl=61 time=13.465 ms
+
+PC2>
+
+===== PC2 | ping 192.168.6.2 -c 3 | 2026-12-01T16:01:17+02:00 =====
+ping 192.168.6.2 -c 3
+
+84 bytes from 192.168.6.2 icmp_seq=1 ttl=61 time=3.515 ms
+84 bytes from 192.168.6.2 icmp_seq=2 ttl=61 time=30.075 ms
+84 bytes from 192.168.6.2 icmp_seq=3 ttl=61 time=18.786 ms
+
+PC2>
+
+===== PC2 | ping 192.168.7.2 -c 3 | 2026-12-01T16:01:20+02:00 =====
+ping 192.168.7.2 -c 3
+
+84 bytes from 192.168.7.2 icmp_seq=1 ttl=61 time=6.323 ms
+84 bytes from 192.168.7.2 icmp_seq=2 ttl=61 time=15.745 ms
+84 bytes from 192.168.7.2 icmp_seq=3 ttl=61 time=15.343 ms
+
+PC2>
+
+===== PC2 | ping 192.168.8.2 -c 3 | 2026-12-01T16:01:23+02:00 =====
+ping 192.168.8.2 -c 3
+
+84 bytes from 192.168.8.2 icmp_seq=1 ttl=60 time=4.231 ms
+84 bytes from 192.168.8.2 icmp_seq=2 ttl=60 time=4.012 ms
+84 bytes from 192.168.8.2 icmp_seq=3 ttl=60 time=14.896 ms
+
+PC2>
+
+===== PC2 | ping 192.168.9.2 -c 3 | 2026-12-01T16:01:26+02:00 =====
+ping 192.168.9.2 -c 3
+
+84 bytes from 192.168.9.2 icmp_seq=1 ttl=60 time=9.614 ms
+84 bytes from 192.168.9.2 icmp_seq=2 ttl=60 time=7.504 ms
+84 bytes from 192.168.9.2 icmp_seq=3 ttl=60 time=15.566 ms
+
+PC2>
+
+===== PC3 | ping 192.168.4.2 -c 3 | 2026-12-01T16:01:29+02:00 =====
+ping 192.168.4.2 -c 3
+
+84 bytes from 192.168.4.2 icmp_seq=1 ttl=61 time=26.729 ms
+84 bytes from 192.168.4.2 icmp_seq=2 ttl=61 time=18.228 ms
+84 bytes from 192.168.4.2 icmp_seq=3 ttl=61 time=8.996 ms
+
+PC3>
+
+===== PC3 | ping 192.168.5.2 -c 3 | 2026-12-01T16:01:32+02:00 =====
+ping 192.168.5.2 -c 3
+
+84 bytes from 192.168.5.2 icmp_seq=1 ttl=60 time=16.764 ms
+84 bytes from 192.168.5.2 icmp_seq=2 ttl=60 time=11.371 ms
+84 bytes from 192.168.5.2 icmp_seq=3 ttl=60 time=14.156 ms
+
+PC3>
+
+===== PC3 | ping 192.168.6.2 -c 3 | 2026-12-01T16:01:35+02:00 =====
+ping 192.168.6.2 -c 3
+
+84 bytes from 192.168.6.2 icmp_seq=1 ttl=60 time=6.016 ms
+84 bytes from 192.168.6.2 icmp_seq=2 ttl=60 time=6.277 ms
+84 bytes from 192.168.6.2 icmp_seq=3 ttl=60 time=4.155 ms
+
+PC3>
+
+===== PC3 | ping 192.168.7.2 -c 3 | 2026-12-01T16:01:38+02:00 =====
+ping 192.168.7.2 -c 3
+
+84 bytes from 192.168.7.2 icmp_seq=1 ttl=62 time=5.179 ms
+84 bytes from 192.168.7.2 icmp_seq=2 ttl=62 time=15.194 ms
+84 bytes from 192.168.7.2 icmp_seq=3 ttl=62 time=16.738 ms
+
+PC3>
+
+===== PC3 | ping 192.168.8.2 -c 3 | 2026-12-01T16:01:41+02:00 =====
+ping 192.168.8.2 -c 3
+
+84 bytes from 192.168.8.2 icmp_seq=1 ttl=61 time=6.379 ms
+84 bytes from 192.168.8.2 icmp_seq=2 ttl=61 time=11.135 ms
+84 bytes from 192.168.8.2 icmp_seq=3 ttl=61 time=9.838 ms
+
+PC3>
+
+===== PC3 | ping 192.168.9.2 -c 3 | 2026-12-01T16:01:45+02:00 =====
+ping 192.168.9.2 -c 3
+
+84 bytes from 192.168.9.2 icmp_seq=1 ttl=61 time=5.279 ms
+84 bytes from 192.168.9.2 icmp_seq=2 ttl=61 time=5.465 ms
+84 bytes from 192.168.9.2 icmp_seq=3 ttl=61 time=3.717 ms
+
+PC3>
+
+===== PC4 | ping 192.168.5.2 -c 3 | 2026-12-01T16:01:48+02:00 =====
+ping 192.168.5.2 -c 3
+
+84 bytes from 192.168.5.2 icmp_seq=1 ttl=62 time=2.411 ms
+84 bytes from 192.168.5.2 icmp_seq=2 ttl=62 time=2.239 ms
+84 bytes from 192.168.5.2 icmp_seq=3 ttl=62 time=6.509 ms
+
+PC4>
+
+===== PC4 | ping 192.168.6.2 -c 3 | 2026-12-01T16:01:51+02:00 =====
+ping 192.168.6.2 -c 3
+
+84 bytes from 192.168.6.2 icmp_seq=1 ttl=62 time=27.359 ms
+84 bytes from 192.168.6.2 icmp_seq=2 ttl=62 time=22.318 ms
+84 bytes from 192.168.6.2 icmp_seq=3 ttl=62 time=8.147 ms
+
+PC4>
+
+===== PC4 | ping 192.168.7.2 -c 3 | 2026-12-01T16:01:54+02:00 =====
+ping 192.168.7.2 -c 3
+
+84 bytes from 192.168.7.2 icmp_seq=1 ttl=60 time=10.400 ms
+84 bytes from 192.168.7.2 icmp_seq=2 ttl=60 time=3.332 ms
+84 bytes from 192.168.7.2 icmp_seq=3 ttl=60 time=12.155 ms
+
+PC4>
+
+===== PC4 | ping 192.168.8.2 -c 3 | 2026-12-01T16:01:57+02:00 =====
+ping 192.168.8.2 -c 3
+
+84 bytes from 192.168.8.2 icmp_seq=1 ttl=59 time=13.963 ms
+84 bytes from 192.168.8.2 icmp_seq=2 ttl=59 time=10.040 ms
+84 bytes from 192.168.8.2 icmp_seq=3 ttl=59 time=17.886 ms
+
+PC4>
+
+===== PC4 | ping 192.168.9.2 -c 3 | 2026-12-01T16:02:00+02:00 =====
+ping 192.168.9.2 -c 3
+
+84 bytes from 192.168.9.2 icmp_seq=1 ttl=59 time=10.057 ms
+84 bytes from 192.168.9.2 icmp_seq=2 ttl=59 time=6.118 ms
+84 bytes from 192.168.9.2 icmp_seq=3 ttl=59 time=15.305 ms
+
+PC4>
+
+===== PC5 | ping 192.168.6.2 -c 3 | 2026-12-01T16:02:03+02:00 =====
+ping 192.168.6.2 -c 3
+
+84 bytes from 192.168.6.2 icmp_seq=1 ttl=62 time=10.548 ms
+84 bytes from 192.168.6.2 icmp_seq=2 ttl=62 time=10.004 ms
+84 bytes from 192.168.6.2 icmp_seq=3 ttl=62 time=6.118 ms
+
+PC5>
+
+===== PC5 | ping 192.168.7.2 -c 3 | 2026-12-01T16:02:06+02:00 =====
+ping 192.168.7.2 -c 3
+
+84 bytes from 192.168.7.2 icmp_seq=1 ttl=59 time=8.368 ms
+84 bytes from 192.168.7.2 icmp_seq=2 ttl=59 time=15.459 ms
+84 bytes from 192.168.7.2 icmp_seq=3 ttl=59 time=6.517 ms
+
+PC5>
+
+===== PC5 | ping 192.168.8.2 -c 3 | 2026-12-01T16:02:09+02:00 =====
+ping 192.168.8.2 -c 3
+
+84 bytes from 192.168.8.2 icmp_seq=1 ttl=58 time=28.236 ms
+84 bytes from 192.168.8.2 icmp_seq=2 ttl=58 time=16.832 ms
+84 bytes from 192.168.8.2 icmp_seq=3 ttl=58 time=8.666 ms
+
+PC5>
+
+===== PC5 | ping 192.168.9.2 -c 3 | 2026-12-01T16:02:12+02:00 =====
+ping 192.168.9.2 -c 3
+
+84 bytes from 192.168.9.2 icmp_seq=1 ttl=58 time=25.064 ms
+84 bytes from 192.168.9.2 icmp_seq=2 ttl=58 time=16.955 ms
+84 bytes from 192.168.9.2 icmp_seq=3 ttl=58 time=15.427 ms
+
+PC5>
+
+===== PC6 | ping 192.168.7.2 -c 3 | 2026-12-01T16:02:15+02:00 =====
+ping 192.168.7.2 -c 3
+
+84 bytes from 192.168.7.2 icmp_seq=1 ttl=59 time=22.604 ms
+84 bytes from 192.168.7.2 icmp_seq=2 ttl=59 time=12.599 ms
+84 bytes from 192.168.7.2 icmp_seq=3 ttl=59 time=7.949 ms
+
+PC6>
+
+===== PC6 | ping 192.168.8.2 -c 3 | 2026-12-01T16:02:40+02:00 =====
+ping 192.168.8.2 -c 3
+
+84 bytes from 192.168.8.2 icmp_seq=1 ttl=58 time=17.065 ms
+84 bytes from 192.168.8.2 icmp_seq=2 ttl=58 time=159.226 ms
+84 bytes from 192.168.8.2 icmp_seq=3 ttl=58 time=23.743 ms
+
+PC6>
+
+===== PC6 | ping 192.168.9.2 -c 3 | 2026-12-01T16:02:43+02:00 =====
+ping 192.168.9.2 -c 3
+
+84 bytes from 192.168.9.2 icmp_seq=1 ttl=58 time=26.208 ms
+84 bytes from 192.168.9.2 icmp_seq=2 ttl=58 time=16.017 ms
+84 bytes from 192.168.9.2 icmp_seq=3 ttl=58 time=11.096 ms
+
+PC6>
+
+===== PC7 | ping 192.168.8.2 -c 3 | 2026-12-01T16:02:46+02:00 =====
+ping 192.168.8.2 -c 3
+
+84 bytes from 192.168.8.2 icmp_seq=1 ttl=62 time=19.722 ms
+84 bytes from 192.168.8.2 icmp_seq=2 ttl=62 time=14.177 ms
+84 bytes from 192.168.8.2 icmp_seq=3 ttl=62 time=5.400 ms
+
+PC7>
+
+===== PC7 | ping 192.168.9.2 -c 3 | 2026-12-01T16:02:49+02:00 =====
+ping 192.168.9.2 -c 3
+
+84 bytes from 192.168.9.2 icmp_seq=1 ttl=62 time=6.881 ms
+84 bytes from 192.168.9.2 icmp_seq=2 ttl=62 time=15.435 ms
+84 bytes from 192.168.9.2 icmp_seq=3 ttl=62 time=13.690 ms
+
+PC7>
+
+===== PC8 | ping 192.168.9.2 -c 3 | 2026-12-01T16:02:52+02:00 =====
+ping 192.168.9.2 -c 3
+
+84 bytes from 192.168.9.2 icmp_seq=1 ttl=62 time=13.836 ms
+84 bytes from 192.168.9.2 icmp_seq=2 ttl=62 time=3.670 ms
+84 bytes from 192.168.9.2 icmp_seq=3 ttl=62 time=5.782 ms
+
+PC8>

@@ -1,0 +1,554 @@
+===== R1 | show running-config | 2026-12-01T15:50:01+02:00 =====
+show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 10.3
+frr defaults traditional
+hostname R1
+log syslog informational
+service integrated-vtysh-config
+!
+interface eth0
+ ip address 192.168.1.1/24
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.0.12.1/30
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ ip address 10.0.13.1/30
+ ip ospf network point-to-point
+exit
+!
+interface lo
+ ip address 1.1.1.1/32
+exit
+!
+router ospf
+ ospf router-id 1.1.1.1
+ network 1.1.1.1/32 area 0
+ network 10.0.12.0/30 area 0
+ network 10.0.13.0/30 area 0
+ network 192.168.1.0/24 area 0
+exit
+!
+end
+R1#
+
+===== R2 | show running-config | 2026-12-01T15:50:01+02:00 =====
+show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 10.3
+frr defaults traditional
+hostname R2
+log syslog informational
+service integrated-vtysh-config
+!
+interface eth0
+ ip address 192.168.2.1/24
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.0.12.2/30
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ ip address 10.0.23.1/30
+ ip ospf network point-to-point
+exit
+!
+interface eth3
+ ip address 10.0.24.1/30
+ ip ospf network point-to-point
+exit
+!
+interface lo
+ ip address 2.2.2.2/32
+exit
+!
+router ospf
+ ospf router-id 2.2.2.2
+ network 2.2.2.2/32 area 0
+ network 10.0.12.0/30 area 0
+ network 10.0.23.0/30 area 0
+ network 10.0.24.0/30 area 1
+ network 192.168.2.0/24 area 0
+exit
+!
+end
+R2#
+
+===== R3 | show running-config | 2026-12-01T15:50:01+02:00 =====
+show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 10.3
+frr defaults traditional
+hostname R3
+log syslog informational
+service integrated-vtysh-config
+!
+interface eth0
+ ip address 192.168.3.1/24
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.0.13.2/30
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ ip address 10.0.23.2/30
+ ip ospf network point-to-point
+exit
+!
+interface eth3
+ ip address 10.0.37.1/30
+ ip ospf network point-to-point
+exit
+!
+interface lo
+ ip address 3.3.3.3/32
+exit
+!
+router ospf
+ ospf router-id 3.3.3.3
+ network 3.3.3.3/32 area 0
+ network 10.0.13.0/30 area 0
+ network 10.0.23.0/30 area 0
+ network 10.0.37.0/30 area 2
+ network 192.168.3.0/24 area 0
+exit
+!
+end
+R3#
+
+===== R4 | show running-config | 2026-12-01T15:50:01+02:00 =====
+show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 10.3
+frr defaults traditional
+hostname R4
+log syslog informational
+service integrated-vtysh-config
+!
+interface eth0
+ ip address 192.168.4.1/24
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.0.45.1/30
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ ip address 10.0.46.1/30
+ ip ospf network point-to-point
+exit
+!
+interface eth3
+ ip address 10.0.24.2/30
+ ip ospf network point-to-point
+exit
+!
+interface lo
+ ip address 4.4.4.4/32
+exit
+!
+router ospf
+ ospf router-id 4.4.4.4
+ network 4.4.4.4/32 area 1
+ network 10.0.24.0/30 area 1
+ network 10.0.45.0/30 area 1
+ network 10.0.46.0/30 area 1
+ network 192.168.4.0/24 area 1
+exit
+!
+end
+R4#
+
+===== R5 | show running-config | 2026-12-01T15:50:01+02:00 =====
+show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 10.3
+frr defaults traditional
+hostname R5
+log syslog informational
+service integrated-vtysh-config
+!
+interface eth0
+ ip address 192.168.5.1/24
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.0.45.2/30
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ ip address 10.0.56.1/30
+ ip ospf network point-to-point
+exit
+!
+interface lo
+ ip address 5.5.5.5/32
+exit
+!
+router ospf
+ ospf router-id 5.5.5.5
+ network 5.5.5.5/32 area 1
+ network 10.0.45.0/30 area 1
+ network 10.0.56.0/30 area 1
+ network 192.168.5.0/24 area 1
+exit
+!
+end
+R5#
+
+===== R6 | show running-config | 2026-12-01T15:50:01+02:00 =====
+show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 10.3
+frr defaults traditional
+hostname R6
+log syslog informational
+service integrated-vtysh-config
+!
+interface eth0
+ ip address 192.168.6.1/24
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.0.46.2/30
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ ip address 10.0.56.2/30
+ ip ospf network point-to-point
+exit
+!
+interface lo
+ ip address 6.6.6.6/32
+exit
+!
+router ospf
+ ospf router-id 6.6.6.6
+ network 6.6.6.6/32 area 1
+ network 10.0.46.0/30 area 1
+ network 10.0.56.0/30 area 1
+ network 192.168.6.0/24 area 1
+exit
+!
+end
+R6#
+
+===== R7 | show running-config | 2026-12-01T15:50:01+02:00 =====
+show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 10.3
+frr defaults traditional
+hostname R7
+log syslog informational
+service integrated-vtysh-config
+!
+interface eth0
+ ip address 192.168.7.1/24
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.0.78.1/30
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ ip address 10.0.79.1/30
+ ip ospf network point-to-point
+exit
+!
+interface eth3
+ ip address 10.0.37.2/30
+ ip ospf network point-to-point
+exit
+!
+interface lo
+ ip address 7.7.7.7/32
+exit
+!
+router ospf
+ ospf router-id 7.7.7.7
+ network 7.7.7.7/32 area 2
+ network 10.0.37.0/30 area 2
+ network 10.0.78.0/30 area 2
+ network 10.0.79.0/30 area 2
+ network 192.168.7.0/24 area 2
+exit
+!
+end
+R7#
+
+===== R8 | show running-config | 2026-12-01T15:50:01+02:00 =====
+show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 10.3
+frr defaults traditional
+hostname R8
+log syslog informational
+service integrated-vtysh-config
+!
+interface eth0
+ ip address 192.168.8.1/24
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.0.78.2/30
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ ip address 10.0.89.1/30
+ ip ospf network point-to-point
+exit
+!
+interface lo
+ ip address 8.8.8.8/32
+exit
+!
+router ospf
+ ospf router-id 8.8.8.8
+ network 8.8.8.8/32 area 2
+ network 10.0.78.0/30 area 2
+ network 10.0.89.0/30 area 2
+ network 192.168.8.0/24 area 2
+exit
+!
+end
+R8#
+
+===== R9 | show running-config | 2026-12-01T15:50:01+02:00 =====
+show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 10.3
+frr defaults traditional
+hostname R9
+log syslog informational
+service integrated-vtysh-config
+!
+interface eth0
+ ip address 192.168.9.1/24
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.0.79.2/30
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ ip address 10.0.89.2/30
+ ip ospf network point-to-point
+exit
+!
+interface lo
+ ip address 9.9.9.9/32
+exit
+!
+router ospf
+ ospf router-id 9.9.9.9
+ network 9.9.9.9/32 area 2
+ network 10.0.79.0/30 area 2
+ network 10.0.89.0/30 area 2
+ network 192.168.9.0/24 area 2
+exit
+!
+end
+R9#
+
+===== PC1 | show ip | 2026-12-01T15:50:01+02:00 =====
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.1.2/24
+GATEWAY     : 192.168.1.1
+DNS         : 
+MAC         : 00:50:79:66:68:00
+LPORT       : 20002
+RHOST:PORT  : 127.0.0.1:20003
+MTU         : 1500
+
+PC1>
+
+===== PC2 | show ip | 2026-12-01T15:50:01+02:00 =====
+show ip
+
+NAME        : PC2[1]
+IP/MASK     : 192.168.2.2/24
+GATEWAY     : 192.168.2.1
+DNS         : 
+MAC         : 00:50:79:66:68:01
+LPORT       : 20042
+RHOST:PORT  : 127.0.0.1:20043
+MTU         : 1500
+
+PC2>
+
+===== PC3 | show ip | 2026-12-01T15:50:01+02:00 =====
+show ip
+
+NAME        : PC3[1]
+IP/MASK     : 192.168.3.2/24
+GATEWAY     : 192.168.3.1
+DNS         : 
+MAC         : 00:50:79:66:68:02
+LPORT       : 20044
+RHOST:PORT  : 127.0.0.1:20045
+MTU         : 1500
+
+PC3>
+
+===== PC4 | show ip | 2026-12-01T15:50:01+02:00 =====
+show ip
+
+NAME        : PC4[1]
+IP/MASK     : 192.168.4.2/24
+GATEWAY     : 192.168.4.1
+DNS         : 
+MAC         : 00:50:79:66:68:03
+LPORT       : 20046
+RHOST:PORT  : 127.0.0.1:20047
+MTU         : 1500
+
+PC4>
+
+===== PC5 | show ip | 2026-12-01T15:50:01+02:00 =====
+show ip
+
+NAME        : PC5[1]
+IP/MASK     : 192.168.5.2/24
+GATEWAY     : 192.168.5.1
+DNS         : 
+MAC         : 00:50:79:66:68:04
+LPORT       : 20048
+RHOST:PORT  : 127.0.0.1:20049
+MTU         : 1500
+
+PC5>
+
+===== PC6 | show ip | 2026-12-01T15:50:01+02:00 =====
+show ip
+
+NAME        : PC6[1]
+IP/MASK     : 192.168.6.2/24
+GATEWAY     : 192.168.6.1
+DNS         : 
+MAC         : 00:50:79:66:68:05
+LPORT       : 20050
+RHOST:PORT  : 127.0.0.1:20051
+MTU         : 1500
+
+PC6>
+
+===== PC7 | show ip | 2026-12-01T15:50:01+02:00 =====
+show ip
+
+NAME        : PC7[1]
+IP/MASK     : 192.168.7.2/24
+GATEWAY     : 192.168.7.1
+DNS         : 
+MAC         : 00:50:79:66:68:06
+LPORT       : 20052
+RHOST:PORT  : 127.0.0.1:20053
+MTU         : 1500
+
+PC7>
+
+===== PC8 | show ip | 2026-12-01T15:50:01+02:00 =====
+show ip
+
+NAME        : PC8[1]
+IP/MASK     : 192.168.8.2/24
+GATEWAY     : 192.168.8.1
+DNS         : 
+MAC         : 00:50:79:66:68:07
+LPORT       : 20054
+RHOST:PORT  : 127.0.0.1:20055
+MTU         : 1500
+
+PC8>
+
+===== PC9 | show ip | 2026-12-01T15:50:01+02:00 =====
+show ip
+
+NAME        : PC9[1]
+IP/MASK     : 192.168.9.2/24
+GATEWAY     : 192.168.9.1
+DNS         : 
+MAC         : 00:50:79:66:68:08
+LPORT       : 20056
+RHOST:PORT  : 127.0.0.1:20057
+MTU         : 1500
+
+PC9>
+
+===== PC1 | ping 192.168.9.2 -c 3 | 2026-12-01T15:50:05+02:00 =====
+ping 192.168.9.2 -c 3
+
+*192.168.1.1 icmp_seq=1 ttl=64 time=5.006 ms (ICMP type:3, code:0, Destination network unreachable)
+192.168.9.2 icmp_seq=2 timeout
+84 bytes from 192.168.9.2 icmp_seq=3 ttl=60 time=9.694 ms
+
+PC1>
+
+===== PC4 | ping 192.168.9.2 -c 3 | 2026-12-01T15:50:08+02:00 =====
+ping 192.168.9.2 -c 3
+
+84 bytes from 192.168.9.2 icmp_seq=1 ttl=59 time=19.476 ms
+84 bytes from 192.168.9.2 icmp_seq=2 ttl=59 time=10.091 ms
+84 bytes from 192.168.9.2 icmp_seq=3 ttl=59 time=9.066 ms
+
+PC4>
+
+===== PC9 | ping 192.168.4.2 -c 3 | 2026-12-01T15:50:11+02:00 =====
+ping 192.168.4.2 -c 3
+
+84 bytes from 192.168.4.2 icmp_seq=1 ttl=59 time=18.546 ms
+84 bytes from 192.168.4.2 icmp_seq=2 ttl=59 time=23.961 ms
+84 bytes from 192.168.4.2 icmp_seq=3 ttl=59 time=14.618 ms
+
+PC9>

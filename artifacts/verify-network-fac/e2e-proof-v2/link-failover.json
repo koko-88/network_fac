@@ -1,0 +1,154 @@
+{
+  "feature": "link-failover",
+  "ok": true,
+  "started_at": "2026-12-01T15:53:30+02:00",
+  "finished_at": "2026-12-01T15:53:51+02:00",
+  "checks": [
+    {
+      "check": "before fault R1 reaches 192.168.2.0/24 at [110/20] via 10.0.12.2 eth1",
+      "ok": true,
+      "detail": {
+        "prefix": "192.168.2.0/24",
+        "prefixLen": 24,
+        "protocol": "ospf",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 110,
+        "metric": 20,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 30,
+        "installedNexthopGroupId": 30,
+        "uptime": "00:03:47",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "ip": "10.0.12.2",
+            "afi": "ipv4",
+            "interfaceIndex": 135,
+            "interfaceName": "eth1",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    {
+      "check": "before fault PC1 ping 192.168.2.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "after fault R1 reaches 192.168.2.0/24 at [110/30] via 10.0.13.2 eth2",
+      "ok": true,
+      "detail": {
+        "seconds": 0.0,
+        "route": {
+          "prefix": "192.168.2.0/24",
+          "prefixLen": 24,
+          "protocol": "ospf",
+          "vrfId": 0,
+          "vrfName": "default",
+          "selected": true,
+          "destSelected": true,
+          "distance": 110,
+          "metric": 30,
+          "installed": true,
+          "table": 254,
+          "internalStatus": 16,
+          "internalFlags": 8,
+          "internalNextHopNum": 1,
+          "internalNextHopActiveNum": 1,
+          "nexthopGroupId": 35,
+          "installedNexthopGroupId": 35,
+          "uptime": "00:00:00",
+          "nexthops": [
+            {
+              "flags": 3,
+              "fib": true,
+              "ip": "10.0.13.2",
+              "afi": "ipv4",
+              "interfaceIndex": 136,
+              "interfaceName": "eth2",
+              "active": true,
+              "weight": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "check": "during fault PC1 ping 192.168.2.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "after recovery 2.2.2.2 is Full/- and 192.168.2.0/24 is back at [110/20] via 10.0.12.2",
+      "ok": true,
+      "detail": {
+        "seconds": 9.9,
+        "state": {
+          "neighbor": [
+            "Full/-"
+          ],
+          "route": {
+            "prefix": "192.168.2.0/24",
+            "prefixLen": 24,
+            "protocol": "ospf",
+            "vrfId": 0,
+            "vrfName": "default",
+            "selected": true,
+            "destSelected": true,
+            "distance": 110,
+            "metric": 20,
+            "installed": true,
+            "table": 254,
+            "internalStatus": 16,
+            "internalFlags": 8,
+            "internalNextHopNum": 1,
+            "internalNextHopActiveNum": 1,
+            "nexthopGroupId": 30,
+            "installedNexthopGroupId": 30,
+            "uptime": "00:00:01",
+            "nexthops": [
+              {
+                "flags": 3,
+                "fib": true,
+                "ip": "10.0.12.2",
+                "afi": "ipv4",
+                "interfaceIndex": 135,
+                "interfaceName": "eth1",
+                "active": true,
+                "weight": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "check": "after recovery PC1 ping 192.168.2.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    }
+  ]
+}

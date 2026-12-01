@@ -1,0 +1,13 @@
+{
+  "run_id": "e2e-36pairs",
+  "artifacts": "C:/Users/kerol/Desktop/fac_projects/network_project/artifacts/verify-network-fac/e2e-36pairs",
+  "doctor_healthy": true,
+  "features": {
+    "lan-reachability": {
+      "ok": true,
+      "passed": 45,
+      "failed": []
+    }
+  },
+  "ok": true
+}

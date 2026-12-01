@@ -1,0 +1,190 @@
+{
+  "feature": "persistence",
+  "ok": false,
+  "started_at": "2026-12-01T15:48:29+02:00",
+  "finished_at": "2026-12-01T15:50:11+02:00",
+  "checks": [
+    {
+      "check": "all 18 nodes stopped",
+      "ok": true,
+      "detail": {
+        "R1": "stopped",
+        "R2": "stopped",
+        "R3": "stopped",
+        "R4": "stopped",
+        "R5": "stopped",
+        "R6": "stopped",
+        "R7": "stopped",
+        "PC1": "stopped",
+        "R8": "stopped",
+        "R9": "stopped",
+        "PC2": "stopped",
+        "PC3": "stopped",
+        "PC4": "stopped",
+        "PC5": "stopped",
+        "PC6": "stopped",
+        "PC7": "stopped",
+        "PC8": "stopped",
+        "PC9": "stopped"
+      }
+    },
+    {
+      "check": "all 18 nodes started again without config commands",
+      "ok": true,
+      "detail": {
+        "started": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "PC1",
+          "PC2",
+          "PC3",
+          "PC4",
+          "PC5",
+          "PC6",
+          "PC7",
+          "PC8",
+          "PC9"
+        ]
+      }
+    },
+    {
+      "check": "all 18 consoles answer after restart",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "22 Full/- adjacencies after restart",
+      "ok": true,
+      "detail": {
+        "full": 22,
+        "expected": 22,
+        "problems": [],
+        "seconds": 3.7
+      }
+    },
+    {
+      "check": "R1 running-config survived restart",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "R2 running-config survived restart",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "R3 running-config survived restart",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "R4 running-config survived restart",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "R5 running-config survived restart",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "R6 running-config survived restart",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "R7 running-config survived restart",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "R8 running-config survived restart",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "R9 running-config survived restart",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "PC1 kept 192.168.1.2/24 with gateway 192.168.1.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC2 kept 192.168.2.2/24 with gateway 192.168.2.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC3 kept 192.168.3.2/24 with gateway 192.168.3.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC4 kept 192.168.4.2/24 with gateway 192.168.4.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC5 kept 192.168.5.2/24 with gateway 192.168.5.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC6 kept 192.168.6.2/24 with gateway 192.168.6.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC7 kept 192.168.7.2/24 with gateway 192.168.7.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC8 kept 192.168.8.2/24 with gateway 192.168.8.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "PC9 kept 192.168.9.2/24 with gateway 192.168.9.1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "after restart PC1 ping 192.168.9.2 has 0% loss",
+      "ok": false,
+      "detail": {
+        "received": 1,
+        "sent": 3,
+        "loss_percent": 67
+      }
+    },
+    {
+      "check": "after restart PC4 ping 192.168.9.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    },
+    {
+      "check": "after restart PC9 ping 192.168.4.2 has 0% loss",
+      "ok": true,
+      "detail": {
+        "received": 3,
+        "sent": 3,
+        "loss_percent": 0
+      }
+    }
+  ]
+}
