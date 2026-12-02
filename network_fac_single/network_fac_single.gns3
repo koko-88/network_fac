@@ -1,0 +1,1216 @@
+{
+    "auto_close": false,
+    "auto_open": false,
+    "auto_start": false,
+    "drawing_grid_size": 25,
+    "grid_size": 75,
+    "name": "network_fac_single",
+    "project_id": "698f2316-d91b-43ab-b57f-6f6c20033570",
+    "revision": 9,
+    "scene_height": 1000,
+    "scene_width": 2000,
+    "show_grid": false,
+    "show_interface_labels": true,
+    "show_layers": false,
+    "snap_to_grid": false,
+    "supplier": null,
+    "topology": {
+        "computes": [],
+        "drawings": [
+            {
+                "drawing_id": "fa2d662d-101b-45f8-83be-30fa45f19e98",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"1880\" height=\"750\"><rect width=\"1880\" height=\"750\" fill=\"#fff2cc\" fill-opacity=\"0.5\" stroke=\"#d6b656\" stroke-width=\"2\"/></svg>",
+                "x": -920,
+                "y": -430,
+                "z": -1
+            },
+            {
+                "drawing_id": "9d3d5fa6-5fab-438a-9959-43a0b7a1924a",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"316\" height=\"32\"><text x=\"4\" y=\"22\" font-family=\"Arial\" font-size=\"18\" font-weight=\"bold\" fill=\"#d6b656\">Area 0 (Single-Area OSPF)</text></svg>",
+                "x": -904,
+                "y": -422,
+                "z": 2
+            }
+        ],
+        "links": [
+            {
+                "filters": {},
+                "link_id": "988b7963-3d88-42b5-b9ea-2eb24233d5ac",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "b9d469fd-0ebe-4bb1-bbef-31b0684b2362",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "e297ac66-d75a-4319-b688-8f8cfa9a3276",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "9a3c13d2-d585-44f6-ba21-f37de71e76fa",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "c9f23360-3bec-4d2b-8e1f-ccdbf8592595",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "48e030db-2b6c-4781-951a-0bf4f002de97",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "52de3e56-4a6a-4ada-b4c8-2fcb334fda4f",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "472163f5-8ef2-46db-b88c-f780cd4e8a0f",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "b6e9e5a2-215f-412b-9a9e-c42cfb60c5a5",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "5208617f-7b6e-49fb-b8d3-ead4c3632ee8",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "f729b2bf-90da-40f6-a071-1f19f21a1c43",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "012de7d9-6c0f-4034-aee8-1d2b4ee05d32",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "feae8e2e-aa5d-44d9-a836-274ed3e399fe",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "f009dc1e-178b-4cf4-9d19-3d67f259239b",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "f960da1a-6c9c-4099-a429-c85587b2b954",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "4781fca2-5920-4abd-8dbc-2807a37d22a9",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "1b3e738f-a0ac-45d8-a82b-f66eda876ae3",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "69a266f3-6230-406a-aadb-f4a13a313e56",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "35864f53-a2bd-47f2-87df-7a90bf67696d",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "49c8b58a-ea84-477a-a421-53ef166828e7",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "e0fd92ac-b1b2-415e-a471-fc584f734061",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "8777f200-453c-4e8c-ba27-e859808cbd50",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "5e2a17b3-9b8f-43bb-9842-82b5a83f43f2",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "ce4f9c31-63ed-4421-bc76-b9e4eeb34a15",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "859f73c4-8e9f-45c6-ad2e-4c016cf79716",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "d931303e-7999-4d20-bc93-c6dc059cad2e",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "0/0"
+                        },
+                        "node_id": "6df08550-d317-4eee-abe0-0f4866b7c5ec",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "397cdf1a-47bc-452c-b8e3-7e76940e5fdb",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "1/0"
+                        },
+                        "node_id": "e297ac66-d75a-4319-b688-8f8cfa9a3276",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "1/0"
+                        },
+                        "node_id": "48e030db-2b6c-4781-951a-0bf4f002de97",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "31537dbf-4456-4108-af54-6921a1a8a521",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "2/0"
+                        },
+                        "node_id": "e297ac66-d75a-4319-b688-8f8cfa9a3276",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "1/0"
+                        },
+                        "node_id": "b6e9e5a2-215f-412b-9a9e-c42cfb60c5a5",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "16396a52-1d9f-4589-8b90-d77de9fab712",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "2/0"
+                        },
+                        "node_id": "48e030db-2b6c-4781-951a-0bf4f002de97",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "2/0"
+                        },
+                        "node_id": "b6e9e5a2-215f-412b-9a9e-c42cfb60c5a5",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "1bfa4ad1-776b-4eec-a513-9e4c47c4e6ce",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 3,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "3/0"
+                        },
+                        "node_id": "48e030db-2b6c-4781-951a-0bf4f002de97",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 3,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "3/0"
+                        },
+                        "node_id": "012de7d9-6c0f-4034-aee8-1d2b4ee05d32",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "21fafaaa-c660-481f-856e-8ffaf6c33125",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "1/0"
+                        },
+                        "node_id": "012de7d9-6c0f-4034-aee8-1d2b4ee05d32",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "1/0"
+                        },
+                        "node_id": "f960da1a-6c9c-4099-a429-c85587b2b954",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "ae2aed78-02f1-4af2-bfc6-12b4752740e4",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "2/0"
+                        },
+                        "node_id": "012de7d9-6c0f-4034-aee8-1d2b4ee05d32",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "1/0"
+                        },
+                        "node_id": "69a266f3-6230-406a-aadb-f4a13a313e56",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "53827fba-877a-41f9-a919-a6df00d2ab0f",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "2/0"
+                        },
+                        "node_id": "f960da1a-6c9c-4099-a429-c85587b2b954",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "2/0"
+                        },
+                        "node_id": "69a266f3-6230-406a-aadb-f4a13a313e56",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "5eb91e22-22c6-400b-8e72-6068311635a2",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 3,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "3/0"
+                        },
+                        "node_id": "b6e9e5a2-215f-412b-9a9e-c42cfb60c5a5",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 3,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "3/0"
+                        },
+                        "node_id": "e0fd92ac-b1b2-415e-a471-fc584f734061",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "0e0471eb-fb9e-4943-a1a9-54fdbac39378",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "1/0"
+                        },
+                        "node_id": "e0fd92ac-b1b2-415e-a471-fc584f734061",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "1/0"
+                        },
+                        "node_id": "ce4f9c31-63ed-4421-bc76-b9e4eeb34a15",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "fad4af7c-3c38-4ce2-8023-9e7a8d058895",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "2/0"
+                        },
+                        "node_id": "e0fd92ac-b1b2-415e-a471-fc584f734061",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "1/0"
+                        },
+                        "node_id": "6df08550-d317-4eee-abe0-0f4866b7c5ec",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "b4a9e19e-bb84-479b-a4d0-dd44668dcbbf",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "2/0"
+                        },
+                        "node_id": "ce4f9c31-63ed-4421-bc76-b9e4eeb34a15",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "2/0"
+                        },
+                        "node_id": "6df08550-d317-4eee-abe0-0f4866b7c5ec",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            }
+        ],
+        "nodes": [
+            {
+                "compute_id": "vm",
+                "console": 5036,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "R1",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "R1",
+                "node_id": "e297ac66-d75a-4319-b688-8f8cfa9a3276",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 8,
+                    "aux": 5037,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "588d199b496b8ac209773d3dc4794f5efcb6244552f9534c88f1283585cff6be",
+                    "environment": "FRR_PROFILE=lite,\nTERM=xterm",
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "gns3/frr:latest",
+                    "mac_address": "02:42:97:ac:66:00",
+                    "start_command": "/usr/lib/frr/docker-start",
+                    "usage": "OSPF-only variant. The console opens directly in the FRR CLI (vtysh). Type 'exit' to reach a Linux shell; run 'vtysh' to return. Save your config with 'write memory'."
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "3b7f41b3-6b51-4116-9884-7fc5a22b8114",
+                "width": 66,
+                "x": 0,
+                "y": -220,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5038,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "R2",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "R2",
+                "node_id": "48e030db-2b6c-4781-951a-0bf4f002de97",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 8,
+                    "aux": 5039,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "11dd679b3548d159819a3e3677d8f8f20dd128f2df3ad06f8341edec38ba7e23",
+                    "environment": "FRR_PROFILE=lite,\nTERM=xterm",
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "gns3/frr:latest",
+                    "mac_address": "02:42:e0:30:db:00",
+                    "start_command": "/usr/lib/frr/docker-start",
+                    "usage": "OSPF-only variant. The console opens directly in the FRR CLI (vtysh). Type 'exit' to reach a Linux shell; run 'vtysh' to return. Save your config with 'write memory'."
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "3b7f41b3-6b51-4116-9884-7fc5a22b8114",
+                "width": 66,
+                "x": -160,
+                "y": 40,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5040,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "R3",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "R3",
+                "node_id": "b6e9e5a2-215f-412b-9a9e-c42cfb60c5a5",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 8,
+                    "aux": 5041,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "b7ce98ce73902ca724c6e34951fc94bc999b1cfc488bddadb96c5b6a51c5475e",
+                    "environment": "FRR_PROFILE=lite,\nTERM=xterm",
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "gns3/frr:latest",
+                    "mac_address": "02:42:e9:e5:a2:00",
+                    "start_command": "/usr/lib/frr/docker-start",
+                    "usage": "OSPF-only variant. The console opens directly in the FRR CLI (vtysh). Type 'exit' to reach a Linux shell; run 'vtysh' to return. Save your config with 'write memory'."
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "3b7f41b3-6b51-4116-9884-7fc5a22b8114",
+                "width": 66,
+                "x": 160,
+                "y": 40,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5042,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "R4",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "R4",
+                "node_id": "012de7d9-6c0f-4034-aee8-1d2b4ee05d32",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 8,
+                    "aux": 5043,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "e1a6c62673875fcdf5c7bdffaf56b9853c5ecbbcb86f6b79ecaa15a953bd2cd7",
+                    "environment": "FRR_PROFILE=lite,\nTERM=xterm",
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "gns3/frr:latest",
+                    "mac_address": "02:42:2d:e7:d9:00",
+                    "start_command": "/usr/lib/frr/docker-start",
+                    "usage": "OSPF-only variant. The console opens directly in the FRR CLI (vtysh). Type 'exit' to reach a Linux shell; run 'vtysh' to return. Save your config with 'write memory'."
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "3b7f41b3-6b51-4116-9884-7fc5a22b8114",
+                "width": 66,
+                "x": -420,
+                "y": 40,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5044,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "R5",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "R5",
+                "node_id": "f960da1a-6c9c-4099-a429-c85587b2b954",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 8,
+                    "aux": 5045,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "0e38e1b7db1bfd0662dec2095000b95e9f3c48c774689ba14b77d6c9587047c3",
+                    "environment": "FRR_PROFILE=lite,\nTERM=xterm",
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "gns3/frr:latest",
+                    "mac_address": "02:42:60:da:1a:00",
+                    "start_command": "/usr/lib/frr/docker-start",
+                    "usage": "OSPF-only variant. The console opens directly in the FRR CLI (vtysh). Type 'exit' to reach a Linux shell; run 'vtysh' to return. Save your config with 'write memory'."
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "3b7f41b3-6b51-4116-9884-7fc5a22b8114",
+                "width": 66,
+                "x": -680,
+                "y": -160,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5046,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "R6",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "R6",
+                "node_id": "69a266f3-6230-406a-aadb-f4a13a313e56",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 8,
+                    "aux": 5047,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "10abe3109651a356340ba8ac6d42004f3754cb96dd441135619697cca554bfd5",
+                    "environment": "FRR_PROFILE=lite,\nTERM=xterm",
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "gns3/frr:latest",
+                    "mac_address": "02:42:a2:66:f3:00",
+                    "start_command": "/usr/lib/frr/docker-start",
+                    "usage": "OSPF-only variant. The console opens directly in the FRR CLI (vtysh). Type 'exit' to reach a Linux shell; run 'vtysh' to return. Save your config with 'write memory'."
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "3b7f41b3-6b51-4116-9884-7fc5a22b8114",
+                "width": 66,
+                "x": -680,
+                "y": 220,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5048,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "R7",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "R7",
+                "node_id": "e0fd92ac-b1b2-415e-a471-fc584f734061",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 8,
+                    "aux": 5049,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "1e0309435610eb9ba11658711751de22575c78c65e52a31af25c9990664d27f8",
+                    "environment": "FRR_PROFILE=lite,\nTERM=xterm",
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "gns3/frr:latest",
+                    "mac_address": "02:42:fd:92:ac:00",
+                    "start_command": "/usr/lib/frr/docker-start",
+                    "usage": "OSPF-only variant. The console opens directly in the FRR CLI (vtysh). Type 'exit' to reach a Linux shell; run 'vtysh' to return. Save your config with 'write memory'."
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "3b7f41b3-6b51-4116-9884-7fc5a22b8114",
+                "width": 66,
+                "x": 420,
+                "y": 40,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5050,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "R8",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "R8",
+                "node_id": "ce4f9c31-63ed-4421-bc76-b9e4eeb34a15",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 8,
+                    "aux": 5051,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "d212e4b3f9075c28ad348ed648a4602a44f205bdad7301a27437f60b0bd4d422",
+                    "environment": "FRR_PROFILE=lite,\nTERM=xterm",
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "gns3/frr:latest",
+                    "mac_address": "02:42:4f:9c:31:00",
+                    "start_command": "/usr/lib/frr/docker-start",
+                    "usage": "OSPF-only variant. The console opens directly in the FRR CLI (vtysh). Type 'exit' to reach a Linux shell; run 'vtysh' to return. Save your config with 'write memory'."
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "3b7f41b3-6b51-4116-9884-7fc5a22b8114",
+                "width": 66,
+                "x": 680,
+                "y": -160,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5052,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "R9",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "R9",
+                "node_id": "6df08550-d317-4eee-abe0-0f4866b7c5ec",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 8,
+                    "aux": 5053,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "58b7fc61abddf1029ad1f276d42d8f10e557b17b1c57e14797c176dad8f95999",
+                    "environment": "FRR_PROFILE=lite,\nTERM=xterm",
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "gns3/frr:latest",
+                    "mac_address": "02:42:f0:85:50:00",
+                    "start_command": "/usr/lib/frr/docker-start",
+                    "usage": "OSPF-only variant. The console opens directly in the FRR CLI (vtysh). Type 'exit' to reach a Linux shell; run 'vtysh' to return. Save your config with 'write memory'."
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "3b7f41b3-6b51-4116-9884-7fc5a22b8114",
+                "width": 66,
+                "x": 680,
+                "y": 220,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5054,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC1",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC1",
+                "node_id": "b9d469fd-0ebe-4bb1-bbef-31b0684b2362",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": 0,
+                "y": -370,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5056,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC2",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC2",
+                "node_id": "c9f23360-3bec-4d2b-8e1f-ccdbf8592595",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": -160,
+                "y": 200,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5058,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC3",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC3",
+                "node_id": "472163f5-8ef2-46db-b88c-f780cd4e8a0f",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": 160,
+                "y": 200,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5060,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC4",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC4",
+                "node_id": "f729b2bf-90da-40f6-a071-1f19f21a1c43",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": -420,
+                "y": 200,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5062,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC5",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC5",
+                "node_id": "f009dc1e-178b-4cf4-9d19-3d67f259239b",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": -860,
+                "y": -160,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5064,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC6",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC6",
+                "node_id": "1b3e738f-a0ac-45d8-a82b-f66eda876ae3",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": -860,
+                "y": 220,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5066,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC7",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC7",
+                "node_id": "49c8b58a-ea84-477a-a421-53ef166828e7",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": 420,
+                "y": 200,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5068,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC8",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC8",
+                "node_id": "5e2a17b3-9b8f-43bb-9842-82b5a83f43f2",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": 860,
+                "y": -160,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5070,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC9",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC9",
+                "node_id": "d931303e-7999-4d20-bc93-c6dc059cad2e",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": 860,
+                "y": 220,
+                "z": 1
+            }
+        ]
+    },
+    "type": "topology",
+    "variables": null,
+    "version": "2.2.61",
+    "zoom": 100
+}

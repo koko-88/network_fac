@@ -1,7 +1,7 @@
 # Graph Report - network_project  (2026-12-01)
 
 ## Corpus Check
-- 22 files · ~57,082 words
+- 28 files · ~60,932 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 1, .tsv 1, .gns3 1)
 

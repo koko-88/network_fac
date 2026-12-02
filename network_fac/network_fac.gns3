@@ -54,15 +54,6 @@
                 "z": 2
             },
             {
-                "drawing_id": "5b25de91-0254-4d69-a54e-e7914f01cf53",
-                "locked": false,
-                "rotation": 0,
-                "svg": "<svg width=\"630\" height=\"560\"><rect width=\"630\" height=\"560\" fill=\"#d5e8d4\" fill-opacity=\"0.5000076293945312\" stroke-width=\"2\" stroke=\"#82b366\" /></svg>",
-                "x": 330,
-                "y": -242,
-                "z": -1
-            },
-            {
                 "drawing_id": "dad9e536-dae2-471f-9272-f27ec92ab26b",
                 "locked": false,
                 "rotation": 0,
@@ -70,6 +61,15 @@
                 "x": 346,
                 "y": -232,
                 "z": 2
+            },
+            {
+                "drawing_id": "e554280b-f7ce-4699-86b7-e2128a18736e",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"630\" height=\"560\"><rect width=\"630\" height=\"560\" fill=\"#d5e8d4\" fill-opacity=\"0.5\" stroke=\"#82b366\" stroke-width=\"2\"/></svg>",
+                "x": 330,
+                "y": -240,
+                "z": -1
             }
         ],
         "links": [

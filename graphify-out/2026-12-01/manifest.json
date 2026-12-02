@@ -18,21 +18,21 @@
     "semantic_hash": ""
   },
   ".cursor/skills/verify-network-fac/scripts/verify_network_fac.py": {
-    "mtime": 1796133096.2432907,
-    "seen": 1796133440.9870842,
-    "ast_hash": "741b9e2ea089f8aa0b1834836504a393",
+    "mtime": 1796133611.0203578,
+    "seen": 1796133788.4834313,
+    "ast_hash": "a06cf8038a9acaa6a61f51dffbc8b93a",
     "semantic_hash": ""
   },
   ".cursor/skills/verify-network-fac/SKILL.md": {
-    "mtime": 1796133112.5524452,
-    "seen": 1796133440.9871266,
-    "ast_hash": "6530f99dc359754a991f9b4ab75e80f0",
+    "mtime": 1796133619.4953012,
+    "seen": 1796133788.483509,
+    "ast_hash": "4282f321bf3ac3f58ff63acca451f3c6",
     "semantic_hash": ""
   },
   ".cursor/skills/verify-network-fac/features/README.md": {
-    "mtime": 1796132587.3121443,
-    "seen": 1796132615.8835373,
-    "ast_hash": "7939e327d46b2d10906a458167e3ac9e",
+    "mtime": 1796133614.2069733,
+    "seen": 1796133788.483512,
+    "ast_hash": "770aa4cbe00d7c32a6f770ee49e618e1",
     "semantic_hash": ""
   },
   ".cursor/skills/verify-network-fac/features/config-persistence.md": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   ".cursor/skills/verify-network-fac/features/lan-end-to-end-reachability.md": {
-    "mtime": 1796132514.958687,
-    "seen": 1796132615.8835437,
-    "ast_hash": "74f2af344a5814f32833c20d6d7f3ca5",
+    "mtime": 1796133618.7111585,
+    "seen": 1796133788.4835176,
+    "ast_hash": "84ba8301dac2b8f1b083abaf62e1306d",
     "semantic_hash": ""
   },
   ".cursor/skills/verify-network-fac/features/link-failure-convergence.md": {
@@ -177,6 +177,48 @@
     "mtime": 1796133011.8249276,
     "seen": 1796133440.987163,
     "ast_hash": "91e1a094232f758118b4587ba70cfed3",
+    "semantic_hash": ""
+  },
+  "artifacts/verify-network-fac/e2e-36pairs/cleanup.json": {
+    "mtime": 1796133780.5219984,
+    "seen": 1796133788.4834428,
+    "ast_hash": "2a2216a6e9c5d450c590ff59e47d9801",
+    "semantic_hash": ""
+  },
+  "artifacts/verify-network-fac/e2e-36pairs/doctor.json": {
+    "mtime": 1796133638.0591004,
+    "seen": 1796133788.4834483,
+    "ast_hash": "1fd26c72d800c481f6b585216606e691",
+    "semantic_hash": ""
+  },
+  "artifacts/verify-network-fac/e2e-36pairs/lan-reachability.json": {
+    "mtime": 1796133772.286012,
+    "seen": 1796133788.4834518,
+    "ast_hash": "590132c37fc236abd1f6375285a38933",
+    "semantic_hash": ""
+  },
+  "artifacts/verify-network-fac/e2e-36pairs/post-cleanup-doctor.json": {
+    "mtime": 1796133783.3806448,
+    "seen": 1796133788.483455,
+    "ast_hash": "45815d5d7638d00df14457de1db36709",
+    "semantic_hash": ""
+  },
+  "artifacts/verify-network-fac/e2e-36pairs/reconcile-dry-run.json": {
+    "mtime": 1796133772.8891933,
+    "seen": 1796133788.483458,
+    "ast_hash": "e954bf69873e4c54a66a8a185fc894df",
+    "semantic_hash": ""
+  },
+  "artifacts/verify-network-fac/e2e-36pairs/summary.json": {
+    "mtime": 1796133772.2879658,
+    "seen": 1796133788.483461,
+    "ast_hash": "dfbe92023c2db8cb4f4fdf1ca5589f7b",
+    "semantic_hash": ""
+  },
+  "artifacts/verify-network-fac/e2e-36pairs/lan-reachability.txt": {
+    "mtime": 1796133772.284059,
+    "seen": 1796133788.48353,
+    "ast_hash": "3bccd7c173041f843f8ac52ae03c1edd",
     "semantic_hash": ""
   }
 }
