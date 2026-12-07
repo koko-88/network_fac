@@ -7,3 +7,14 @@
 *.vmdk
 *.vhd
 *.md5sum
+
+# GNS3 rebuilds these when a node starts. Saved configs stay.
+project-files/**/*_iomem
+project-files/**/*_bootflash
+project-files/**/*_lock
+project-files/**/*_rommon_vars
+project-files/**/*.ghost
+project-files/**/ilt_*
+project-files/**/*.log
+project-files/**/*_log.txt
+project-files/**/*_stdout.txt

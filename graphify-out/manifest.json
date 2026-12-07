@@ -18,15 +18,15 @@
     "semantic_hash": ""
   },
   ".cursor/skills/verify-network-fac/scripts/verify_network_fac.py": {
-    "mtime": 1796621119.4753385,
-    "seen": 1796622146.7086747,
-    "ast_hash": "1f7c2791c04b0a4cdefe871ca05a21ef",
+    "mtime": 1796626972.9395587,
+    "seen": 1796628554.261533,
+    "ast_hash": "23562c890014152ae7a7a796d7fde1c8",
     "semantic_hash": ""
   },
   ".cursor/skills/verify-network-fac/SKILL.md": {
-    "mtime": 1796621981.863665,
-    "seen": 1796622146.7086923,
-    "ast_hash": "598fc63678d86347e63ee261e368ae3b",
+    "mtime": 1796626972.9395587,
+    "seen": 1796628554.261552,
+    "ast_hash": "039c04991cde33deb3f4340d83336d35",
     "semantic_hash": ""
   },
   ".cursor/skills/verify-network-fac/features/README.md": {
@@ -66,9 +66,453 @@
     "semantic_hash": ""
   },
   "artifacts/verification-report.md": {
-    "mtime": 1796622015.4559326,
-    "seen": 1796622146.7087142,
-    "ast_hash": "f43f31d024be6a8e55eef40a8579ff77",
+    "mtime": 1796626917.0398757,
+    "seen": 1796628554.2615833,
+    "ast_hash": "10c6653a822576c71ded44b1c90013de",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/0d37c631-1dce-4dcf-bed6-d17d506e3ff2/c7200_i1_log.txt": {
+    "mtime": 1796628377.877184,
+    "seen": 1796628554.2615948,
+    "ast_hash": "0649a0d6238a62d8556c2c28a18aabb2",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/56e7edc9-109c-4398-9d7c-aaf5aecae496/c7200_i8_log.txt": {
+    "mtime": 1796628412.2554262,
+    "seen": 1796628554.261603,
+    "ast_hash": "619947ee4090fd1647a173058ec24955",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/6037fdde-4c57-4e37-855d-e91d6eb5ecb3/c7200_i7_log.txt": {
+    "mtime": 1796628391.4086137,
+    "seen": 1796628554.26161,
+    "ast_hash": "70ef2d98d4b4020469715f0c812b6da5",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/6c0332da-dd07-4b29-aa53-5f02f32d6ce2/c7200_i9_log.txt": {
+    "mtime": 1796628408.6530597,
+    "seen": 1796628554.261617,
+    "ast_hash": "bf0140b08d0522933d3bb7a2af9d19fc",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/9473b479-14dc-4cac-92d1-aa3f8370c32b/c7200_i2_log.txt": {
+    "mtime": 1796628382.3950264,
+    "seen": 1796628554.2616386,
+    "ast_hash": "2044c7bd2774cb1ce2e38125d80b28df",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/a3828eba-bcb9-4e32-a77f-14e9219633b7/c7200_i6_log.txt": {
+    "mtime": 1796628392.3702185,
+    "seen": 1796628554.261653,
+    "ast_hash": "e9b81bc0d1427b9f10e756835b7dc920",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/c4c4e1fb-1f83-4525-a003-e8bed5fdff35/c7200_i4_log.txt": {
+    "mtime": 1796628383.8298614,
+    "seen": 1796628554.2616673,
+    "ast_hash": "413a833182e853dc6cfc085a4b2328ae",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/c4c56a78-a9f0-4c45-89b2-0095dc3f2a30/c7200_i5_log.txt": {
+    "mtime": 1796628388.8008873,
+    "seen": 1796628554.2616813,
+    "ast_hash": "d5e03d83fefe345b3467dc48653870a8",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/d6db61d6-81c3-43e5-a16e-fbe595458fec/c7200_i3_log.txt": {
+    "mtime": 1796628379.5205114,
+    "seen": 1796628554.2616885,
+    "ast_hash": "f0e57a19ae27b75a86cc61ccf5bef2b7",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i1_log.txt": {
+    "mtime": 1796628261.6770709,
+    "seen": 1796628554.261696,
+    "ast_hash": "691170679e1a234811eb392d81f6fc04",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i1_stdout.txt": {
+    "mtime": 1796628261.6375325,
+    "seen": 1796628554.2616987,
+    "ast_hash": "5822502efc0ebd8cecf876509d7d6868",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i2_log.txt": {
+    "mtime": 1796628267.1067357,
+    "seen": 1796628554.2617013,
+    "ast_hash": "6e3f6321fdd69273ab985b1b8279bc27",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i2_stdout.txt": {
+    "mtime": 1796628236.5244703,
+    "seen": 1796628554.2617042,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i3_log.txt": {
+    "mtime": 1796628272.7276394,
+    "seen": 1796628554.261707,
+    "ast_hash": "c456fb0eb2b3bb3f5f4a633d22263407",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i3_stdout.txt": {
+    "mtime": 1796628237.131446,
+    "seen": 1796628554.2617095,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i4_log.txt": {
+    "mtime": 1796628279.1847951,
+    "seen": 1796628554.261712,
+    "ast_hash": "a7c3dafbf6c9fdee8d9cdb345495e049",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i4_stdout.txt": {
+    "mtime": 1796628237.7397392,
+    "seen": 1796628554.2617147,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i5_log.txt": {
+    "mtime": 1796628284.3757293,
+    "seen": 1796628554.2617173,
+    "ast_hash": "fbc51622dc90570da7a62ea79a1b4d08",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i5_stdout.txt": {
+    "mtime": 1796628238.3761952,
+    "seen": 1796628554.2617197,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i6_log.txt": {
+    "mtime": 1796628289.6786098,
+    "seen": 1796628554.261722,
+    "ast_hash": "6c21e3347a113e1f413978cb38b6beef",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i6_stdout.txt": {
+    "mtime": 1796628238.999972,
+    "seen": 1796628554.2617247,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i7_log.txt": {
+    "mtime": 1796628294.4853244,
+    "seen": 1796628554.261727,
+    "ast_hash": "d9d90c51f1b7650d412dddfe675a39e9",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i7_stdout.txt": {
+    "mtime": 1796628239.6164718,
+    "seen": 1796628554.2617295,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i8_log.txt": {
+    "mtime": 1796628300.6858034,
+    "seen": 1796628554.2617316,
+    "ast_hash": "0c4b867012de9848ce25adb4964b2185",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i8_stdout.txt": {
+    "mtime": 1796628240.2535515,
+    "seen": 1796628554.2617338,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i9_log.txt": {
+    "mtime": 1796628324.470569,
+    "seen": 1796628554.261736,
+    "ast_hash": "ad2f004d63327ed49e64ba56558a8298",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/dynamips_i9_stdout.txt": {
+    "mtime": 1796628240.8584914,
+    "seen": 1796628554.2617383,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/1e9ac1d9-c39b-401e-aa94-4b898a7dd670/c7200_i1_log.txt": {
+    "mtime": 1796628526.6753333,
+    "seen": 1796628554.2617404,
+    "ast_hash": "cf46f679f6d67d5a3f348edb3aed34b4",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/49a4caab-6e5c-4b09-981f-83390db21436/c7200_i8_log.txt": {
+    "mtime": 1796628553.0506864,
+    "seen": 1796628554.261743,
+    "ast_hash": "9fb74f0ad693df344a094f4e068fa351",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/62e13602-1e8f-4c11-9cf6-c4a783cfdd59/c7200_i9_log.txt": {
+    "mtime": 1796628537.88956,
+    "seen": 1796628554.2617455,
+    "ast_hash": "e4a4a5eba58f50807ca0825fb2b1b71c",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/7b49fd15-b654-4156-9a22-1361a238b34b/c7200_i4_log.txt": {
+    "mtime": 1796628544.0232,
+    "seen": 1796628554.261748,
+    "ast_hash": "c76fab03e478e97c1b76463ca41b8d1c",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/9cf011fc-3e49-457b-96a7-5b9501ea8411/c7200_i3_log.txt": {
+    "mtime": 1796628529.9589417,
+    "seen": 1796628554.2617502,
+    "ast_hash": "ce8890fa82babd145d4d1ca0ce404090",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/b301df17-5465-4097-897c-68e9f120031c/c7200_i5_log.txt": {
+    "mtime": 1796628538.4597328,
+    "seen": 1796628554.2617526,
+    "ast_hash": "32ac695f42641fc44ff00218eeb506a3",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/ca5f6f1e-f083-4b39-9698-70134072b50f/c7200_i7_log.txt": {
+    "mtime": 1796628548.4032402,
+    "seen": 1796628554.2617552,
+    "ast_hash": "41eea6127fedecb4c6057a6ae1184426",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/ce308db7-d8c7-40b6-9832-5182ef551542/c7200_i2_log.txt": {
+    "mtime": 1796628531.7377703,
+    "seen": 1796628554.2617574,
+    "ast_hash": "aa4465aabb178ad809214013d5a8a526",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/d1a58ea0-a2f6-47ee-afb8-bf13d18c2396/c7200_i6_log.txt": {
+    "mtime": 1796628542.645461,
+    "seen": 1796628554.26176,
+    "ast_hash": "02017ce4666cae4f28a9c8614a194e12",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i10_log.txt": {
+    "mtime": 1796628422.6099734,
+    "seen": 1796628554.2617629,
+    "ast_hash": "6c29efd637f943fdc3e09efc665a558f",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i10_stdout.txt": {
+    "mtime": 1796628422.571289,
+    "seen": 1796628554.2617657,
+    "ast_hash": "174f92dfcec29c59b02073d1570f5cc5",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i11_log.txt": {
+    "mtime": 1796628428.4630828,
+    "seen": 1796628554.261768,
+    "ast_hash": "f0b1472e38d2b139fec026955cefb60a",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i11_stdout.txt": {
+    "mtime": 1796628386.116611,
+    "seen": 1796628554.2617707,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i12_log.txt": {
+    "mtime": 1796628433.345248,
+    "seen": 1796628554.261773,
+    "ast_hash": "080695c79ffae49819f2973f88b9c019",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i12_stdout.txt": {
+    "mtime": 1796628386.9449158,
+    "seen": 1796628554.2617757,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i13_log.txt": {
+    "mtime": 1796628439.6900256,
+    "seen": 1796628554.2617779,
+    "ast_hash": "27884c2f651f36a25fb0f88a4afa4523",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i13_stdout.txt": {
+    "mtime": 1796628387.7949595,
+    "seen": 1796628554.2617805,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i14_log.txt": {
+    "mtime": 1796628449.8002908,
+    "seen": 1796628554.261783,
+    "ast_hash": "79c74ca62d1fc4a2b6173551147f48e2",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i15_log.txt": {
+    "mtime": 1796628454.445333,
+    "seen": 1796628554.2617905,
+    "ast_hash": "f0efc4f39864897caacb523a578fb2aa",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i15_stdout.txt": {
+    "mtime": 1796628389.6422873,
+    "seen": 1796628554.2617931,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i16_log.txt": {
+    "mtime": 1796628459.6135194,
+    "seen": 1796628554.2617953,
+    "ast_hash": "a56d2d03265da386092c411dae0a5dbf",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i16_stdout.txt": {
+    "mtime": 1796628390.5318718,
+    "seen": 1796628554.261798,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i17_log.txt": {
+    "mtime": 1796628464.4572234,
+    "seen": 1796628554.2618005,
+    "ast_hash": "881dd5756b11c2ccd96b4c26f207910e",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i17_stdout.txt": {
+    "mtime": 1796628391.4002798,
+    "seen": 1796628554.261803,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i18_log.txt": {
+    "mtime": 1796628445.338301,
+    "seen": 1796628554.2618055,
+    "ast_hash": "139d3ba2cb1ceb9d507bd132a81c2c88",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i18_stdout.txt": {
+    "mtime": 1796628392.3009675,
+    "seen": 1796628554.2618084,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i19_log.txt": {
+    "mtime": 1796626791.5059123,
+    "seen": 1796628554.2618108,
+    "ast_hash": "696773f3a7caa2c13fb9b7427d7a096b",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i19_stdout.txt": {
+    "mtime": 1796624983.889292,
+    "seen": 1796625157.4086442,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/0d37c631-1dce-4dcf-bed6-d17d506e3ff2/dynamips_i1_log.txt": {
+    "mtime": 1796627241.506654,
+    "seen": 1796628554.2615979,
+    "ast_hash": "ad6a3c3f573104890322b430edf6ea4e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/0d37c631-1dce-4dcf-bed6-d17d506e3ff2/dynamips_i1_stdout.txt": {
+    "mtime": 1796623395.1166282,
+    "seen": 1796628554.2616005,
+    "ast_hash": "5822502efc0ebd8cecf876509d7d6868",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/56e7edc9-109c-4398-9d7c-aaf5aecae496/dynamips_i8_log.txt": {
+    "mtime": 1796627262.5638287,
+    "seen": 1796628554.2616053,
+    "ast_hash": "c4ba6b1d68bfd5e0c9a8eaef32859a53",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/56e7edc9-109c-4398-9d7c-aaf5aecae496/dynamips_i8_stdout.txt": {
+    "mtime": 1796623309.7985163,
+    "seen": 1796628554.2616074,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/6037fdde-4c57-4e37-855d-e91d6eb5ecb3/dynamips_i7_log.txt": {
+    "mtime": 1796627259.7117755,
+    "seen": 1796628554.2616122,
+    "ast_hash": "f4a9367d60fb4e7128066b91605b7491",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/6037fdde-4c57-4e37-855d-e91d6eb5ecb3/dynamips_i7_stdout.txt": {
+    "mtime": 1796623307.1367564,
+    "seen": 1796628554.2616146,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/6c0332da-dd07-4b29-aa53-5f02f32d6ce2/dynamips_i9_log.txt": {
+    "mtime": 1796627265.621563,
+    "seen": 1796628554.2616215,
+    "ast_hash": "fbe04590959df9b21db471d53d270181",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/6c0332da-dd07-4b29-aa53-5f02f32d6ce2/dynamips_i9_stdout.txt": {
+    "mtime": 1796623312.4991684,
+    "seen": 1796628554.2616308,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/9473b479-14dc-4cac-92d1-aa3f8370c32b/dynamips_i2_log.txt": {
+    "mtime": 1796627244.6766453,
+    "seen": 1796628554.2616434,
+    "ast_hash": "bb2cbf7781d91598d270ae900b8104af",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/9473b479-14dc-4cac-92d1-aa3f8370c32b/dynamips_i2_stdout.txt": {
+    "mtime": 1796623293.847479,
+    "seen": 1796628554.2616477,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/a3828eba-bcb9-4e32-a77f-14e9219633b7/dynamips_i6_log.txt": {
+    "mtime": 1796627256.6680205,
+    "seen": 1796628554.2616565,
+    "ast_hash": "ed349bfe38c3c46ed3f42084fef1a5f6",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/a3828eba-bcb9-4e32-a77f-14e9219633b7/dynamips_i6_stdout.txt": {
+    "mtime": 1796623304.4665148,
+    "seen": 1796628554.26166,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/c4c4e1fb-1f83-4525-a003-e8bed5fdff35/dynamips_i4_log.txt": {
+    "mtime": 1796627250.8072188,
+    "seen": 1796628554.2616751,
+    "ast_hash": "cd4818aebd58fe8727e5efbbbd9788aa",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/c4c4e1fb-1f83-4525-a003-e8bed5fdff35/dynamips_i4_stdout.txt": {
+    "mtime": 1796623299.1651614,
+    "seen": 1796628554.2616787,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/c4c56a78-a9f0-4c45-89b2-0095dc3f2a30/dynamips_i5_log.txt": {
+    "mtime": 1796627253.6512895,
+    "seen": 1796628554.2616837,
+    "ast_hash": "61c50486dd12eaf00b4c96ba91f093e6",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/c4c56a78-a9f0-4c45-89b2-0095dc3f2a30/dynamips_i5_stdout.txt": {
+    "mtime": 1796623301.8064656,
+    "seen": 1796628554.261686,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/d6db61d6-81c3-43e5-a16e-fbe595458fec/dynamips_i3_log.txt": {
+    "mtime": 1796627247.7526412,
+    "seen": 1796628554.2616909,
+    "ast_hash": "2a348e04ecf8545c9f69c2992779d560",
+    "semantic_hash": ""
+  },
+  "network_fac/project-files/dynamips/d6db61d6-81c3-43e5-a16e-fbe595458fec/dynamips_i3_stdout.txt": {
+    "mtime": 1796623296.5004478,
+    "seen": 1796628554.2616932,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "network_fac_single/project-files/dynamips/dynamips_i14_stdout.txt": {
+    "mtime": 1796628388.7154267,
+    "seen": 1796628554.261785,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": ""
   }
 }

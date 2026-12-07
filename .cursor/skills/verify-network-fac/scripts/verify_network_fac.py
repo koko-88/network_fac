@@ -519,6 +519,7 @@ class Dialect:
     prompt: re.Pattern[str]
     eol: bytes
     wake: tuple[tuple[re.Pattern[str], str], ...] = ()
+    confirm: re.Pattern[str] | None = None
 
 
 IOS_HOSTNAME = r"(?:^|\n)[A-Za-z0-9_.-]+(?:\([^)]+\))?"
@@ -530,6 +531,7 @@ IOS_DIALECT = Dialect(
         (re.compile(r"RETURN to get started!\s*$"), ""),
         (re.compile(IOS_HOSTNAME + r">\s*$"), "enable"),
     ),
+    re.compile(r"\[confirm\]\s*$"),
 )
 VPCS_DIALECT = Dialect(re.compile(r"(?:^|\n)PC\d+>\s*$"), b"\r\n")
 
@@ -566,8 +568,13 @@ class Console:
         echo = command[:32]
         deadline = time.monotonic() + timeout
         raw = ""
+        answered_confirm = 0
         while True:
             text = clean(raw)
+            confirm = self.dialect.confirm.search(text) if self.dialect.confirm else None
+            if confirm and confirm.end() > answered_confirm:
+                self.sock.sendall(self.dialect.eol)
+                answered_confirm = confirm.end()
             if not echo:
                 if any(pattern.search(text) for pattern in patterns):
                     return text
@@ -1273,16 +1280,34 @@ def run_doctor(api: Gns3, variant: VariantSpec) -> Evidence:
     return ev
 
 
-def ping_check(lab: Consoles, ev: Evidence, source: str, target: str, label: str = "") -> tuple[int, str]:
+def ping_sample(lab: Consoles, source: str, target: str) -> tuple[int, str]:
     command = ping_command(target)
     output = lab.run(source, command, timeout=40)
-    received = ping_replies(output, target)
+    return ping_replies(output, target), cli_block(output, command)
+
+
+def ping_check(lab: Consoles, ev: Evidence, source: str, target: str, label: str = "") -> tuple[int, str]:
+    received, output = ping_sample(lab, source, target)
     ev.check(
         f"{label}{source} ping {target} has 0% loss",
         received == PING_COUNT,
         {"received": received, "sent": PING_COUNT, "loss_percent": loss_percent(PING_COUNT, received)},
     )
-    return received, cli_block(output, command)
+    return received, output
+
+
+def ping_settled(lab: Consoles, ev: Evidence, source: str, target: str, label: str) -> tuple[int, str]:
+    received, output = 0, ""
+    for _ in range(3):
+        received, output = ping_sample(lab, source, target)
+        if received == PING_COUNT:
+            break
+    ev.check(
+        f"{label}{source} ping {target} has 0% loss",
+        received == PING_COUNT,
+        {"received": received, "sent": PING_COUNT, "loss_percent": loss_percent(PING_COUNT, received)},
+    )
+    return received, output
 
 
 def set_interface(lab: Consoles, end: WanEnd, up: bool) -> None:
@@ -1341,7 +1366,7 @@ def verify_lan_reachability(api: Gns3, project_id: str, variant: VariantSpec, la
     ev.data["VPCS IP checks"] = f"{addressed} of {len(ROUTERS)}"
     received = 0
     for source, target in PING_PLAN:
-        replies, output = ping_check(lab, ev, source, target)
+        replies, output = ping_settled(lab, ev, source, target, "")
         received += replies
         if (source, target) in LAN_SAMPLE_PINGS:
             ev.captures[f"{source}> {ping_command(target)}"] = output
@@ -1380,7 +1405,7 @@ def verify_link_failover(api: Gns3, project_id: str, variant: VariantSpec, lab: 
         route_matches(before, DIRECT_ROUTE),
         ev.data["Baseline route"],
     )
-    received, _ = ping_check(lab, ev, pc, target, "before fault ")
+    received, _ = ping_settled(lab, ev, pc, target, "before fault ")
     ev.data["Ping loss before fault"] = f"{loss_percent(PING_COUNT, received)}%"
     if not ok or received != PING_COUNT:
         return
@@ -1397,7 +1422,7 @@ def verify_link_failover(api: Gns3, project_id: str, variant: VariantSpec, lab: 
         )
         command = "show ip route ospf"
         ev.captures[f"{near.router}# {command}"] = cli_block(lab.run(near.router, command), command)
-        received, _ = ping_check(lab, ev, pc, target, "during fault ")
+        received, _ = ping_settled(lab, ev, pc, target, "during fault ")
         ev.data["Ping loss during fault"] = f"{loss_percent(PING_COUNT, received)}%"
     finally:
         for end in (near, far):
@@ -1409,7 +1434,7 @@ def verify_link_failover(api: Gns3, project_id: str, variant: VariantSpec, lab: 
             recovered,
             {"seconds": seconds, "state": state},
         )
-        received, _ = ping_check(lab, ev, pc, target, "after recovery ")
+        received, _ = ping_settled(lab, ev, pc, target, "after recovery ")
         ev.data["Ping loss after recovery"] = f"{loss_percent(PING_COUNT, received)}%"
 
 

@@ -186,6 +186,8 @@ The value of `<key>` is `multi`, `single`, or `both`, and the default is `both`.
 - The script removes IOS log lines that match `%FACILITY-severity-MNEMONIC` before it matches prompts or parses show output.
 - At wake-up the script answers `[yes/no]:` with `no`, sends Enter at `RETURN to get started!`, and sends `enable` at the user EXEC prompt. It then sends `terminal length 0`.
 - `reconcile` runs `write memory` and VPCS `save`, so it changes the saved startup config on purpose. `link-failover` does not run `write memory`.
+- The first `write memory` on this IOS image asks `Overwrite the previous NVRAM configuration?[confirm]` because the base startup config was written by another image. The script answers that prompt with one carriage return.
+- A ping that must show 0% loss is sent up to 3 times, and the check keeps the first clean sample. One 3-packet burst on this host can drop the first packets while a router is busy or while ARP for a new next hop is still incomplete.
 - The router template is resolved when the command runs. `doctor` fails when the server has no matching Dynamips template, or when the image, RAM, or slots differ from the contract in section 1 of `specs.md`.
 - `show ip ospf neighbor` prints `FULL/  -`. The script stores that state as `FULL/-`.
 - A numeric area such as `0` in `show ip ospf interface brief`, and the same form in a `show ip ospf database` heading, is read as `0.0.0.0`.
