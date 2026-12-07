@@ -1,0 +1,74 @@
+{
+  "AGENTS.md": {
+    "mtime": 1796128969.343969,
+    "seen": 1796129388.6993725,
+    "ast_hash": "d86a03eb62bf52063d3d0fd19235760d",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Practical Project_cc437588.md": {
+    "mtime": 1796033542.3833175,
+    "seen": 1796033954.0956502,
+    "ast_hash": "1dcb016fe71be6e6c91cb5b7cc718d09",
+    "semantic_hash": "1dcb016fe71be6e6c91cb5b7cc718d09"
+  },
+  "specs.md": {
+    "mtime": 1796139786.7079222,
+    "seen": 1796144207.6044643,
+    "ast_hash": "2d866f2f677c33533690440a2c512c80",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/verify-network-fac/scripts/verify_network_fac.py": {
+    "mtime": 1796143333.9020264,
+    "seen": 1796144207.6044188,
+    "ast_hash": "9c6acf9e047540d425396e3147c9d619",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/verify-network-fac/SKILL.md": {
+    "mtime": 1796140912.774711,
+    "seen": 1796144207.604434,
+    "ast_hash": "f37c0d2c3989aa7ae9b5c653412a379b",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/verify-network-fac/features/README.md": {
+    "mtime": 1796140844.9383001,
+    "seen": 1796144207.6044376,
+    "ast_hash": "f27111719bd8f9565bca721de240b8e0",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/verify-network-fac/features/config-persistence.md": {
+    "mtime": 1796140871.126574,
+    "seen": 1796144207.6044407,
+    "ast_hash": "0d170ab6d665a37b7102d16d952c6bbf",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/verify-network-fac/features/lan-end-to-end-reachability.md": {
+    "mtime": 1796140851.542038,
+    "seen": 1796144207.6044433,
+    "ast_hash": "61319867d2eb80113922083b775fe10a",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/verify-network-fac/features/link-failure-convergence.md": {
+    "mtime": 1796140861.2449028,
+    "seen": 1796144207.6044462,
+    "ast_hash": "7d893f9e1de5ef978e535a6c586ee8ba",
+    "semantic_hash": ""
+  },
+  ".serena/project.yml": {
+    "mtime": 1796136479.0658884,
+    "seen": 1796144207.6044288,
+    "ast_hash": "f04ac581f3051d196798e9e58490b187",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/verify-network-fac/features/ospf-routing.md": {
+    "mtime": 1796140835.9179065,
+    "seen": 1796144207.604449,
+    "ast_hash": "27bda22aff12cc478c6b763b88c46be5",
+    "semantic_hash": ""
+  },
+  "artifacts/verification-report.md": {
+    "mtime": 1796144179.4472196,
+    "seen": 1796144207.6044571,
+    "ast_hash": "0a6fd9959e827a1411b43202cade0411",
+    "semantic_hash": ""
+  }
+}

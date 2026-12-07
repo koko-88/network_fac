@@ -1,11 +1,12 @@
 {
   "0": "Verify network_fac",
-  "1": "VariantSpec",
+  "1": "verify_network_fac.py",
   "2": "Practical Project: OSPF Routing Using GNS3 or EVE-NG",
-  "3": "verify_network_fac.py",
+  "3": "connect",
   "5": "Consoles",
   "6": "extract_json",
   "7": "Gns3",
   "8": "project.yml",
-  "9": "OSPF verification report"
+  "9": "verification-report.md",
+  "10": "VariantRun"
 }

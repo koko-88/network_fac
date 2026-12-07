@@ -3,6 +3,7 @@ import argparse
 import base64
 import configparser
 import datetime
+import ipaddress
 import json
 import os
 import pathlib
@@ -17,27 +18,69 @@ from dataclasses import dataclass, field, replace
 
 sys.dont_write_bytecode = True
 
-COMPUTE_ID = "vm"
-FRR_TEMPLATE_ID = "3b7f41b3-6b51-4116-9884-7fc5a22b8114"
+COMPUTE_ID = "local"
+VPCS_NODE_TYPE = "vpcs"
 VPCS_TEMPLATE_ID = "19021f99-e36f-394d-b4a1-8aaa902ab9cc"
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[4]
 DEFAULT_REPORT_FILE = REPO_ROOT / "artifacts" / "verification-report.md"
 MIN_NODE_DISTANCE = 80
 OSPF_DISTANCE = 110
-FULL_STATE = "Full/-"
+OSPF_COST = 1
+OSPF_PROCESS = "router ospf 1"
+FULL_STATE = "FULL/-"
 PING_COUNT = 3
 CELL_LIMIT = 300
 
 
+def image_file(settings: dict) -> str:
+    return pathlib.PureWindowsPath(settings.get("image") or "").name
+
+
 @dataclass(frozen=True)
-class TemplateSpec:
-    template_id: str
+class RouterPlatform:
     node_type: str
-    needs_compute_id: bool
+    platform: str
+    image: str
+    ram: int
+    slots: tuple[str, ...]
+
+    def drift(self, settings: dict) -> dict[str, object]:
+        wanted = {"platform": self.platform, "image": self.image, "ram": self.ram}
+        wanted |= {f"slot{index}": slot for index, slot in enumerate(self.slots)}
+        actual = {**settings, "image": image_file(settings)}
+        return {key: actual.get(key) for key, value in wanted.items() if actual.get(key) != value}
 
 
-FRR_TEMPLATE = TemplateSpec(FRR_TEMPLATE_ID, "docker", False)
-VPCS_TEMPLATE = TemplateSpec(VPCS_TEMPLATE_ID, "vpcs", True)
+ROUTER = RouterPlatform(
+    node_type="dynamips",
+    platform="c7200",
+    image="c7200-adventerprisek9-mz.153-3.XB12.image",
+    ram=512,
+    slots=("C7200-IO-FE", "PA-2FE-TX", "PA-2FE-TX"),
+)
+MISSING_TEMPLATE = f"the GNS3 server has no {ROUTER.node_type} template with image {ROUTER.image} or name {ROUTER.platform}"
+
+
+@dataclass(frozen=True)
+class Port:
+    name: str
+    adapter: int
+    port: int
+
+
+PORTS = (
+    Port("FastEthernet0/0", 0, 0),
+    Port("FastEthernet1/0", 1, 0),
+    Port("FastEthernet1/1", 1, 1),
+    Port("FastEthernet2/0", 2, 0),
+)
+LAN_PORT = PORTS[0]
+LOOPBACK = "Loopback0"
+IOS_ABBREVIATIONS = {"FastEthernet": "Fa", "Loopback": "Lo"}
+
+
+def brief_name(name: str) -> str:
+    return next(short + name[len(full) :] for full, short in IOS_ABBREVIATIONS.items() if name.startswith(full))
 
 
 @dataclass(frozen=True)
@@ -96,6 +139,10 @@ class WanEnd:
     def ip(self) -> str:
         return self.address.split("/")[0]
 
+    @property
+    def port(self) -> Port:
+        return PORTS[self.eth]
+
 
 @dataclass(frozen=True)
 class WanLinkSpec:
@@ -134,16 +181,15 @@ WAN_LINKS = (
 
 @dataclass(frozen=True)
 class InterfaceRole:
-    network_type: str | None
-    cost: int
+    state: str | None
     passive: bool
     ospf_lines: tuple[str, ...]
     no_shutdown: bool
 
 
-LOOPBACK_ROLE = InterfaceRole("LOOPBACK", 0, False, (), False)
-LAN_ROLE = InterfaceRole(None, 10, True, ("ip ospf passive",), True)
-WAN_ROLE = InterfaceRole("POINTOPOINT", 10, False, ("ip ospf network point-to-point",), True)
+LOOPBACK_ROLE = InterfaceRole("LOOP", False, (), False)
+LAN_ROLE = InterfaceRole(None, True, (), True)
+WAN_ROLE = InterfaceRole("P2P", False, ("ip ospf network point-to-point",), True)
 
 
 @dataclass(frozen=True)
@@ -179,21 +225,21 @@ BACKBONE = area_id(0)
 @dataclass(frozen=True)
 class NodeSpec:
     name: str
-    template: TemplateSpec
+    node_type: str
     x: int
     y: int
 
 
 NODES = (
-    *(NodeSpec(router.name, FRR_TEMPLATE, *router.position) for router in ROUTERS),
-    *(NodeSpec(router.pc_name, VPCS_TEMPLATE, *router.pc_position) for router in ROUTERS),
+    *(NodeSpec(router.name, ROUTER.node_type, *router.position) for router in ROUTERS),
+    *(NodeSpec(router.pc_name, VPCS_NODE_TYPE, *router.pc_position) for router in ROUTERS),
 )
 NODE_NAMES = tuple(spec.name for spec in NODES)
 
 Endpoint = tuple[str, int, int]
 LINKS: tuple[frozenset[Endpoint], ...] = (
-    *(frozenset({(router.name, 0, 0), (router.pc_name, 0, 0)}) for router in ROUTERS),
-    *(frozenset({(link.a.router, link.a.eth, 0), (link.b.router, link.b.eth, 0)}) for link in WAN_LINKS),
+    *(frozenset({(router.name, LAN_PORT.adapter, LAN_PORT.port), (router.pc_name, 0, 0)}) for router in ROUTERS),
+    *(frozenset({(end.router, end.port.adapter, end.port.port) for end in (link.a, link.b)}) for link in WAN_LINKS),
 )
 
 
@@ -293,10 +339,10 @@ VARIANTS = {
 def router_interfaces(router: RouterSpec, variant: VariantSpec) -> tuple[InterfaceSpec, ...]:
     home = variant.home_areas[router.name]
     return (
-        InterfaceSpec("lo", router.loopback, router.loopback, home, LOOPBACK_ROLE),
-        InterfaceSpec("eth0", router.lan_address, router.lan_subnet, home, LAN_ROLE),
+        InterfaceSpec(LOOPBACK, router.loopback, router.loopback, home, LOOPBACK_ROLE),
+        InterfaceSpec(LAN_PORT.name, router.lan_address, router.lan_subnet, home, LAN_ROLE),
         *(
-            InterfaceSpec(f"eth{local.eth}", local.address, link.subnet, variant.link_areas[link.pair], WAN_ROLE)
+            InterfaceSpec(local.port.name, local.address, link.subnet, variant.link_areas[link.pair], WAN_ROLE)
             for local, _, link in wan_ports(router.name)
         ),
     )
@@ -309,14 +355,13 @@ def router_areas(router: RouterSpec, variant: VariantSpec) -> set[str]:
 SHOW_COMMANDS = (
     "show ip ospf neighbor",
     "show ip route ospf",
-    "show ip ospf route",
-    "show ip ospf interface",
-    "show ip ospf",
+    "show ip ospf interface brief",
+    "show ip protocols",
     "show ip ospf database",
 )
 SHOWCASE_ROUTER = "R2"
 SHOWCASE_ORDER = (SHOWCASE_ROUTER, "R3", "R1", "R4", "R5", "R6", "R7", "R8", "R9")
-SHOWCASE_CAPTURES = ("show ip ospf", "show ip ospf neighbor", "show ip ospf database", "show ip ospf route")
+REMOTE_LANS = len(LAN_SUBNETS) - 1
 FAR_LAN = ROUTER_BY_NAME["R9"].lan_subnet
 PING_PLAN = tuple(
     (source.pc_name, target.pc_ip)
@@ -337,13 +382,17 @@ class RouteExpectation:
     nexthop: str
     interface: str
 
+    @property
+    def label(self) -> str:
+        return f"[{OSPF_DISTANCE}/{self.metric}] via {self.nexthop} {self.interface}"
+
 
 PRIMARY_LINK = WAN_LINKS[0]
 BACKUP_LINK = WAN_LINKS[1]
 FAILOVER_ROUTER = ROUTER_BY_NAME[PRIMARY_LINK.a.router]
 FAILOVER_PEER = ROUTER_BY_NAME[PRIMARY_LINK.b.router]
-DIRECT_ROUTE = RouteExpectation(FAILOVER_PEER.lan_subnet, 20, PRIMARY_LINK.b.ip, f"eth{PRIMARY_LINK.a.eth}")
-BACKUP_ROUTE = RouteExpectation(FAILOVER_PEER.lan_subnet, 30, BACKUP_LINK.b.ip, f"eth{BACKUP_LINK.a.eth}")
+DIRECT_ROUTE = RouteExpectation(FAILOVER_PEER.lan_subnet, 2, PRIMARY_LINK.b.ip, PRIMARY_LINK.a.port.name)
+BACKUP_ROUTE = RouteExpectation(FAILOVER_PEER.lan_subnet, 3, BACKUP_LINK.b.ip, BACKUP_LINK.a.port.name)
 FAILOVER_TIMEOUT = 20
 RECOVERY_TIMEOUT = 35
 PERSISTENCE_TIMEOUT = 90
@@ -415,7 +464,7 @@ def connect(read_only: bool) -> Gns3:
 
 IAC, SB, SE, WILL, WONT, DO, DONT = 255, 250, 240, 251, 252, 253, 254
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b[=>]")
-FRR_LOG_LINE = re.compile(r"[a-z]+\[\d+\]: \[[0-9A-Z]+-[0-9A-Z]+\][^\n]*\n?")
+IOS_LOG_LINE = re.compile(r"(?m)^[*.]?[\w :.]*%[A-Z0-9_]+-\d-[A-Z0-9_]+:[^\n]*\n?")
 PROMPT_LINE = re.compile(r"[A-Za-z0-9_.-]+(?:\([^)]+\))?[#>]")
 
 
@@ -453,7 +502,7 @@ def parse_telnet(data: bytes) -> tuple[bytes, bytes, bytes]:
 
 def clean(text: str) -> str:
     text = ANSI_ESCAPE.sub("", text).replace("\r", "").replace("=\n>", "")
-    return FRR_LOG_LINE.sub("", text)
+    return IOS_LOG_LINE.sub("", text)
 
 
 def cli_block(output: str, command: str) -> str:
@@ -469,9 +518,19 @@ def cli_block(output: str, command: str) -> str:
 class Dialect:
     prompt: re.Pattern[str]
     eol: bytes
+    wake: tuple[tuple[re.Pattern[str], str], ...] = ()
 
 
-FRR_DIALECT = Dialect(re.compile(r"(?:^|\n)[A-Za-z0-9_.-]+(?:\([^)]+\))?#\s*$"), b"\r")
+IOS_HOSTNAME = r"(?:^|\n)[A-Za-z0-9_.-]+(?:\([^)]+\))?"
+IOS_DIALECT = Dialect(
+    re.compile(IOS_HOSTNAME + r"#\s*$"),
+    b"\r",
+    (
+        (re.compile(r"\[yes/no\]:\s*$"), "no"),
+        (re.compile(r"RETURN to get started!\s*$"), ""),
+        (re.compile(IOS_HOSTNAME + r">\s*$"), "enable"),
+    ),
+)
 VPCS_DIALECT = Dialect(re.compile(r"(?:^|\n)PC\d+>\s*$"), b"\r\n")
 
 
@@ -481,8 +540,8 @@ class Console:
         self.pending = b""
         self.sock = socket.create_connection((host, port), timeout=timeout)
         try:
-            prompt = self.run("", timeout).rstrip().rsplit("\n", 1)[-1]
-            if dialect is FRR_DIALECT:
+            prompt = self._wake(timeout).rstrip().rsplit("\n", 1)[-1]
+            if dialect is IOS_DIALECT:
                 if "(" in prompt:
                     self.run("end", timeout)
                 self.run("terminal length 0", timeout)
@@ -490,7 +549,18 @@ class Console:
             self.sock.close()
             raise
 
-    def run(self, command: str, timeout: float = 20) -> str:
+    def _wake(self, timeout: float) -> str:
+        cues = tuple(cue for cue, _ in self.dialect.wake)
+        reply = ""
+        for _ in range(len(cues) + 1):
+            screen = self.run(reply, timeout, (self.dialect.prompt, *cues))
+            reply = next((answer for cue, answer in self.dialect.wake if cue.search(screen)), None)
+            if reply is None:
+                return screen
+        raise ConsoleError(f"no prompt after answering {len(cues)} wake cues: {screen[-200:]!r}")
+
+    def run(self, command: str, timeout: float = 20, until: tuple[re.Pattern[str], ...] = ()) -> str:
+        patterns = until or (self.dialect.prompt,)
         self._drain()
         self.sock.sendall(command.encode() + self.dialect.eol)
         echo = command[:32]
@@ -499,11 +569,11 @@ class Console:
         while True:
             text = clean(raw)
             if not echo:
-                if self.dialect.prompt.search(text):
+                if any(pattern.search(text) for pattern in patterns):
                     return text
             elif echo in text:
                 pos = text.find(echo)
-                if self.dialect.prompt.search(text[pos + len(echo) :]):
+                if any(pattern.search(text[pos + len(echo) :]) for pattern in patterns):
                     return text[pos:]
             remaining = deadline - time.monotonic()
             if remaining <= 0:
@@ -537,16 +607,6 @@ class Console:
         return data.decode("utf-8", errors="replace")
 
 
-def extract_json(output: str) -> dict:
-    start, end = output.find("{"), output.rfind("}")
-    if start < 0 or end < start:
-        raise ConsoleError(f"no JSON object in {output[:160]!r}")
-    try:
-        return json.loads(output[start : end + 1])
-    except json.JSONDecodeError as error:
-        raise ConsoleError(f"invalid JSON: {error}") from error
-
-
 class Consoles:
     def __init__(self, nodes: list[dict]):
         self.nodes = {node["name"]: node for node in nodes}
@@ -565,7 +625,7 @@ class Consoles:
                 raise ConsoleError(f"{name} is not in the project")
             if node["status"] != "started":
                 raise ConsoleError(f"{name} is {node['status']}")
-            dialect = FRR_DIALECT if node["node_type"] == FRR_TEMPLATE.node_type else VPCS_DIALECT
+            dialect = IOS_DIALECT if node["node_type"] == ROUTER.node_type else VPCS_DIALECT
             self.sessions[name] = Console(node["console_host"], node["console"], dialect)
         return self.sessions[name]
 
@@ -575,9 +635,6 @@ class Consoles:
         except CONSOLE_FAILURES:
             self.drop(name)
             raise
-
-    def run_json(self, name: str, command: str) -> dict:
-        return extract_json(self.run(name, command))
 
     def drop(self, name: str) -> None:
         session = self.sessions.pop(name, None)
@@ -626,126 +683,200 @@ def poll(probe, timeout: float, interval: float = 1.0) -> tuple[bool, object, fl
         time.sleep(interval)
 
 
-def neighbor_problems(router: RouterSpec, data: dict) -> tuple[int, list[str]]:
-    actual = data.get("neighbors", {})
+IPV4 = r"\d+\.\d+\.\d+\.\d+"
+NEIGHBOR_ROW = re.compile(rf"^({IPV4})\s+\d+\s+(\S+/\s*\S+)\s+\S+\s+{IPV4}\s+\S+\s*$", re.M)
+ROUTE_ROW = re.compile(rf"^(O(?: IA)?)\s+({IPV4}(?:/\d+)?)\s+\[(\d+)/(\d+)\] via ({IPV4}), [^,]+, (\S+)")
+NEXTHOP_ROW = re.compile(rf"^\s+\[\d+/\d+\] via ({IPV4}), [^,]+, (\S+)")
+OSPF_INTERFACE_ROW = re.compile(rf"^(\S+)\s+\d+\s+(\S+)\s+{IPV4}/\d+\s+(\d+)\s+(\S+)\s+\d+/\d+\s*$", re.M)
+LSDB_HEADING = re.compile(r"^\s*(.+) Link States(?: \(Area (\S+)\))?\s*$")
+LSA_ROW = re.compile(rf"^{IPV4}\s+({IPV4})\s+\d+")
+PASSIVE_BLOCK = re.compile(r"Passive Interface\(s\):[ \t]*\n((?:[ \t]{3,}\S+[ \t]*\n?)*)")
+ABR_LINE = "It is an area border router"
+INTER_AREA = "O IA"
+ROUTER_LSAS = "Router"
+SUMMARY_LSAS = "Summary Net"
+
+
+@dataclass(frozen=True)
+class Route:
+    code: str
+    distance: int
+    metric: int
+    nexthops: tuple[tuple[str, str], ...]
+
+
+@dataclass(frozen=True)
+class OspfInterface:
+    area: str
+    cost: int
+    state: str
+
+
+@dataclass(frozen=True)
+class OspfProcess:
+    router_id: str | None
+    areas: int | None
+    abr: bool
+    passive: frozenset[str]
+
+
+def parse_neighbors(text: str) -> dict[str, list[str]]:
+    neighbors: dict[str, list[str]] = {}
+    for neighbor_id, state in NEIGHBOR_ROW.findall(text):
+        neighbors.setdefault(neighbor_id, []).append("".join(state.split()))
+    return neighbors
+
+
+def parse_routes(text: str) -> dict[str, Route]:
+    routes: dict[str, Route] = {}
+    last = None
+    for line in text.splitlines():
+        if row := ROUTE_ROW.match(line):
+            code, last, distance, metric, hop, interface = row.groups()
+            routes[last] = Route(code, int(distance), int(metric), ((hop, interface),))
+        elif last and (extra := NEXTHOP_ROW.match(line)):
+            routes[last] = replace(routes[last], nexthops=(*routes[last].nexthops, extra.groups()))
+        else:
+            last = None
+    return routes
+
+
+def parse_ospf_interfaces(text: str) -> dict[str, OspfInterface]:
+    return {name: OspfInterface(area_id(area), int(cost), state) for name, area, cost, state in OSPF_INTERFACE_ROW.findall(text)}
+
+
+def parse_protocols(text: str) -> OspfProcess:
+    router_id = re.search(rf"Router ID ({IPV4})", text)
+    areas = re.search(r"Number of areas in this router is (\d+)", text)
+    passive = PASSIVE_BLOCK.search(text)
+    return OspfProcess(
+        router_id[1] if router_id else None,
+        int(areas[1]) if areas else None,
+        ABR_LINE in text,
+        frozenset(passive[1].split()) if passive else frozenset(),
+    )
+
+
+def parse_lsdb(text: str) -> dict[str, dict[str, list[str]]]:
+    areas: dict[str, dict[str, list[str]]] = {}
+    rows: list[str] | None = None
+    for line in text.splitlines():
+        if heading := LSDB_HEADING.match(line):
+            kind, area = heading.groups()
+            rows = None if area is None else areas.setdefault(area_id(area), {}).setdefault(kind, [])
+        elif rows is not None and (row := LSA_ROW.match(line)):
+            rows.append(row[1])
+    return areas
+
+
+def neighbor_problems(router: RouterSpec, neighbors: dict[str, list[str]]) -> tuple[int, list[str]]:
     expected = expected_neighbor_ids(router.name)
     full, problems = 0, []
     for neighbor_id in sorted(expected):
-        states = [entry.get("nbrState") for entry in actual.get(neighbor_id, [])]
+        states = neighbors.get(neighbor_id, [])
         if FULL_STATE in states:
             full += 1
         else:
             problems.append(f"{neighbor_id} {states or 'absent'}")
-    problems += [f"unexpected neighbor {neighbor_id}" for neighbor_id in sorted(set(actual) - expected)]
+    problems += [f"unexpected neighbor {neighbor_id}" for neighbor_id in sorted(set(neighbors) - expected)]
     return full, problems
 
 
-def selected_route(data: dict, prefix: str) -> dict | None:
-    entries = data.get(prefix) or []
-    return next((entry for entry in entries if entry.get("selected") or entry.get("installed")), entries[0] if entries else None)
+def describe_route(route: Route | None) -> str:
+    if route is None:
+        return "missing"
+    hop, interface = route.nexthops[0]
+    return f"[{route.distance}/{route.metric}] via {hop} {interface}"
 
 
-def describe_route(entry: object) -> str:
-    if not isinstance(entry, dict):
-        return str(entry or "missing")
-    hop = next((hop for hop in entry.get("nexthops", []) if hop.get("ip")), {})
-    return f"[{entry.get('distance')}/{entry.get('metric')}] via {hop.get('ip')} {hop.get('interfaceName')}"
-
-
-def route_problems(router: RouterSpec, data: dict) -> list[str]:
+def route_problems(router: RouterSpec, routes: dict[str, Route]) -> list[str]:
     problems = []
     for prefix in LAN_SUBNETS:
-        entry = selected_route(data, prefix)
-        if entry is None:
-            problems.append(f"{prefix} missing")
-            continue
-        if entry.get("distance") != OSPF_DISTANCE:
-            problems.append(f"{prefix} distance {entry.get('distance')}")
-        hops = entry.get("nexthops", [])
         if prefix == router.lan_subnet:
-            local = any(hop.get("directlyConnected") and hop.get("interfaceName") == "eth0" for hop in hops)
-            if entry.get("metric") != LAN_ROLE.cost or not local:
-                problems.append(f"{prefix} local route metric {entry.get('metric')} hops {hops}")
-        elif not entry.get("installed") or not any(hop.get("ip") and hop.get("interfaceName") for hop in hops):
-            problems.append(f"{prefix} not installed with a next hop")
+            continue
+        route = routes.get(prefix)
+        if route is None:
+            problems.append(f"{prefix} missing")
+        elif route.distance != OSPF_DISTANCE:
+            problems.append(f"{prefix} distance {route.distance}")
     return problems
 
 
-def interface_problems(router: RouterSpec, variant: VariantSpec, data: dict) -> list[str]:
-    actual = data.get("interfaces", {})
+def interface_problems(router: RouterSpec, variant: VariantSpec, interfaces: dict[str, OspfInterface]) -> list[str]:
     problems = []
     for spec in router_interfaces(router, variant):
-        info = actual.get(spec.name)
+        info = interfaces.get(brief_name(spec.name))
         if info is None:
             problems.append(f"{spec.name} not running OSPF")
             continue
-        role = spec.role
-        if not info.get("ifUp"):
+        if info.state == "DOWN":
             problems.append(f"{spec.name} is down")
-        if area_id(info.get("area", "")) != area_id(spec.area):
-            problems.append(f"{spec.name} area {info.get('area')}")
-        if info.get("cost") != role.cost:
-            problems.append(f"{spec.name} cost {info.get('cost')}")
-        if role.network_type and info.get("networkType") != role.network_type:
-            problems.append(f"{spec.name} network type {info.get('networkType')}")
-        if role.passive and not info.get("timerPassiveIface"):
-            problems.append(f"{spec.name} is not passive")
+        if info.area != area_id(spec.area):
+            problems.append(f"{spec.name} area {info.area}")
+        if info.cost != OSPF_COST:
+            problems.append(f"{spec.name} cost {info.cost}")
+        if spec.role.state and info.state != spec.role.state:
+            problems.append(f"{spec.name} state {info.state}")
     return problems
 
 
-def areas_by_id(data: dict) -> dict[str, dict]:
-    return {area_id(key): value for key, value in data.get("areas", {}).items()}
-
-
-def process_problems(router: RouterSpec, variant: VariantSpec, data: dict) -> list[str]:
+def process_problems(router: RouterSpec, variant: VariantSpec, process: OspfProcess) -> list[str]:
     areas = router_areas(router, variant)
+    passive = {spec.name for spec in router_interfaces(router, variant) if spec.role.passive}
     problems = []
-    if data.get("routerId") != router.router_id:
-        problems.append(f"routerId {data.get('routerId')}")
-    if data.get("attachedAreaCounter") != len(areas):
-        problems.append(f"attachedAreaCounter {data.get('attachedAreaCounter')}")
-    if set(areas_by_id(data)) != areas:
-        problems.append(f"areas {sorted(areas_by_id(data))}")
+    if process.router_id != router.router_id:
+        problems.append(f"router ID {process.router_id}")
+    if process.areas != len(areas):
+        problems.append(f"area count {process.areas}")
+    if process.passive != passive:
+        problems.append(f"passive interfaces {sorted(process.passive)}")
     return problems
 
 
-def lsdb_problems(router: RouterSpec, variant: VariantSpec, data: dict) -> list[str]:
-    areas = areas_by_id(data)
+def lsdb_problems(router: RouterSpec, variant: VariantSpec, lsdb: dict[str, dict[str, list[str]]]) -> list[str]:
     problems = []
     for aid in sorted(router_areas(router, variant)):
-        area = areas.get(aid)
+        area = lsdb.get(aid)
         if area is None:
             problems.append(f"area {aid} missing")
             continue
         expected = {peer.router_id for peer in ROUTERS if aid in router_areas(peer, variant)}
-        advertised = {str(lsa.get("advertisedRouter")) for lsa in area.get("routerLinkStates", [])}
+        advertised = set(area.get(ROUTER_LSAS, []))
         if advertised != expected:
             problems.append(f"area {aid} router LSAs from {sorted(advertised)}")
-        summaries = len(area.get("summaryLinkStates", []))
+        summaries = len(area.get(SUMMARY_LSAS, []))
         if (summaries > 0) != variant.multi_area:
             problems.append(f"area {aid} has {summaries} summary LSAs")
     return problems
 
 
-def route_matches(data: dict, expected: RouteExpectation) -> bool:
-    entry = selected_route(data, expected.prefix)
+def route_matches(routes: dict[str, Route], expected: RouteExpectation) -> bool:
+    route = routes.get(expected.prefix)
     return (
-        entry is not None
-        and entry.get("distance") == OSPF_DISTANCE
-        and entry.get("metric") == expected.metric
-        and any(
-            hop.get("ip") == expected.nexthop and hop.get("interfaceName") == expected.interface
-            for hop in entry.get("nexthops", [])
-        )
+        route is not None
+        and route.distance == OSPF_DISTANCE
+        and route.metric == expected.metric
+        and (expected.nexthop, expected.interface) in route.nexthops
     )
+
+
+def ios_address(cidr: str) -> str:
+    interface = ipaddress.ip_interface(cidr)
+    return f"{interface.ip} {interface.netmask}"
+
+
+def ios_network(cidr: str) -> str:
+    network = ipaddress.ip_network(cidr)
+    return f"{network.network_address} {network.hostmask}"
 
 
 def router_blocks(router: RouterSpec, variant: VariantSpec) -> dict[str, tuple[str, ...]]:
     interfaces = router_interfaces(router, variant)
-    blocks = {f"interface {spec.name}": (f"ip address {spec.address}", *spec.role.ospf_lines) for spec in interfaces}
-    blocks["router ospf"] = (
-        f"ospf router-id {router.router_id}",
-        *(f"network {spec.network} area {spec.area}" for spec in interfaces),
+    blocks = {f"interface {spec.name}": (f"ip address {ios_address(spec.address)}", *spec.role.ospf_lines) for spec in interfaces}
+    blocks[OSPF_PROCESS] = (
+        f"router-id {router.router_id}",
+        *(f"passive-interface {spec.name}" for spec in interfaces if spec.role.passive),
+        *(f"network {ios_network(spec.network)} area {spec.area}" for spec in interfaces),
     )
     return blocks
 
@@ -764,7 +895,7 @@ def parse_running_config(text: str) -> dict[str, set[str]]:
     return blocks
 
 
-MANAGED_PREFIXES = ("ip address ", "network ", "ospf router-id ")
+MANAGED_PREFIXES = ("ip address ", "network ", "passive-interface ")
 
 
 def stray_lines(router: RouterSpec, variant: VariantSpec, running: dict[str, set[str]]) -> dict[str, list[str]]:
@@ -785,10 +916,8 @@ def router_commands(router: RouterSpec, variant: VariantSpec, stray: dict[str, l
         if spec.role.no_shutdown:
             commands.append("no shutdown")
         commands.append("exit")
-    commands += ["router ospf", *(f"no {line}" for line in stray.get("router ospf", ())), *blocks["router ospf"]]
+    commands += [OSPF_PROCESS, *(f"no {line}" for line in stray.get(OSPF_PROCESS, ())), *blocks[OSPF_PROCESS]]
     commands += ["exit", "end", "write memory"]
-    if any(line.startswith("ospf router-id ") for line in stray.get("router ospf", ())):
-        commands.append("clear ip ospf process")
     return commands
 
 
@@ -844,7 +973,7 @@ def plan_nodes(nodes: list[dict]) -> dict:
     for spec in NODES:
         node = by_name.get(spec.name)
         if node is None:
-            orphan = next((n for n in spare if n["template_id"] == spec.template.template_id), None)
+            orphan = next((n for n in spare if n["node_type"] == spec.node_type), None)
             if orphan is None:
                 plan["create"].append(spec.name)
                 continue
@@ -917,17 +1046,28 @@ def open_project(api: Gns3, project_id: str) -> dict:
     return api.project(project_id)
 
 
-def create_node(api: Gns3, project_id: str, spec: NodeSpec) -> dict:
-    payload = {"name": spec.name, "x": spec.x, "y": spec.y}
-    if spec.template.needs_compute_id:
-        payload["compute_id"] = COMPUTE_ID
-    node = api.call("POST", f"/v2/projects/{project_id}/templates/{spec.template.template_id}", payload, timeout=300)
+def router_template(api: Gns3) -> dict | None:
+    templates = [template for template in api.call("GET", "/v2/templates") if template.get("template_type") == ROUTER.node_type]
+    by_image = (template for template in templates if image_file(template) == ROUTER.image)
+    return next(by_image, next((template for template in templates if template["name"] == ROUTER.platform), None))
+
+
+def template_problem(template: dict | None) -> object:
+    if template is None:
+        return MISSING_TEMPLATE
+    drift = ROUTER.drift(template)
+    return {"template": template["name"], "drift": drift} if drift else None
+
+
+def create_node(api: Gns3, project_id: str, spec: NodeSpec, template_id: str) -> dict:
+    payload = {"name": spec.name, "x": spec.x, "y": spec.y, "compute_id": COMPUTE_ID}
+    node = api.call("POST", f"/v2/projects/{project_id}/templates/{template_id}", payload, timeout=300)
     if (node["name"], node["x"], node["y"]) != (spec.name, spec.x, spec.y):
         node = api.call("PUT", f"/v2/projects/{project_id}/nodes/{node['node_id']}", {"name": spec.name, "x": spec.x, "y": spec.y})
     return node
 
 
-def apply_node_plan(api: Gns3, project_id: str, plan: dict) -> None:
+def apply_node_plan(api: Gns3, project_id: str, plan: dict, template_ids: dict[str, str]) -> None:
     specs = {spec.name: spec for spec in NODES}
     for rename in plan["rename"]:
         spec = specs[rename["to"]]
@@ -936,7 +1076,7 @@ def apply_node_plan(api: Gns3, project_id: str, plan: dict) -> None:
         x, y = move["to"]
         api.call("PUT", f"/v2/projects/{project_id}/nodes/{move['node_id']}", {"x": x, "y": y})
     for name in plan["create"]:
-        create_node(api, project_id, specs[name])
+        create_node(api, project_id, specs[name], template_ids[specs[name].node_type])
 
 
 def apply_link_plan(api: Gns3, project_id: str, plan: dict, nodes: list[dict]) -> None:
@@ -1010,12 +1150,12 @@ def adjacency_report(lab: Consoles) -> dict:
     full, routers_with_all_lans, problems = 0, 0, []
     for router in ROUTERS:
         try:
-            data = lab.run_json(router.name, "show ip ospf neighbor json")
-            routes = lab.run_json(router.name, "show ip route ospf json")
+            neighbors = parse_neighbors(lab.run(router.name, "show ip ospf neighbor"))
+            routes = parse_routes(lab.run(router.name, "show ip route ospf"))
         except CONSOLE_FAILURES as error:
             problems.append(f"{router.name}: {error}")
             continue
-        count, issues = neighbor_problems(router, data)
+        count, issues = neighbor_problems(router, neighbors)
         full += count
         problems += [f"{router.name}: {issue}" for issue in issues]
         route_issues = route_problems(router, routes)
@@ -1041,40 +1181,6 @@ def wait_for_adjacencies(lab: Consoles, deadline: float) -> dict:
         if report["ready"] or time.monotonic() >= deadline:
             return report
         time.sleep(3)
-
-
-def stalled_routers(lab: Consoles) -> list[str]:
-    stalled = []
-    for router in ROUTERS:
-        try:
-            full, _ = neighbor_problems(router, lab.run_json(router.name, "show ip ospf neighbor json"))
-        except CONSOLE_FAILURES:
-            full = 0
-        if full < len(expected_neighbor_ids(router.name)):
-            stalled.append(router.name)
-    return stalled
-
-
-def converge(api: Gns3, project_id: str, variant: VariantSpec, lab: Consoles, timeout: float) -> dict:
-    report = wait_for_adjacencies(lab, time.monotonic() + timeout)
-    if report["ready"]:
-        return {"adjacencies": report, "restarted": []}
-    restarted = []
-    if report["full"] < EXPECTED_ADJACENCIES:
-        restarted = stalled_routers(lab)
-        lab.close()
-        stop_nodes(api, project_id, [node for node in api.nodes(project_id) if node["name"] in restarted])
-        start_nodes(api, project_id, api.nodes(project_id))
-        lab.nodes = {node["name"]: node for node in api.nodes(project_id)}
-        deadline = time.monotonic() + timeout
-        wait_for_consoles(lab, tuple(restarted), deadline)
-        report = wait_for_adjacencies(lab, deadline)
-    if not report["ready"] and report["full"] >= EXPECTED_ADJACENCIES:
-        for router in ROUTERS:
-            if len(router_areas(router, variant)) > 1 or not variant.multi_area:
-                lab.run(router.name, "clear ip ospf process")
-        report = wait_for_adjacencies(lab, time.monotonic() + timeout)
-    return {"adjacencies": report, "restarted": restarted}
 
 
 def configure_router(lab: Consoles, router: RouterSpec, variant: VariantSpec) -> None:
@@ -1104,6 +1210,13 @@ def run_doctor(api: Gns3, variant: VariantSpec) -> Evidence:
     ev.data.update(server_url=api.url, server_version=version.get("version"), compute_host=compute and compute.get("host"))
     ev.check("GNS3 server reachable", True, {"url": api.url, "version": version.get("version")})
     ev.check(f"compute {COMPUTE_ID} connected", compute and compute.get("connected"), compute and compute.get("host"))
+    template = router_template(api)
+    problem = template_problem(template)
+    ev.check(
+        f"{ROUTER.node_type} {ROUTER.platform} template matches the image, RAM, and slots",
+        not problem,
+        problem or {"template_id": template["template_id"], "name": template["name"]},
+    )
     project_id = resolve_project(api, variant)
     project = api.project(project_id) if project_id else None
     detail = {"project_id": project_id, "status": project["status"]} if project else "project not loaded on GNS3 server"
@@ -1111,7 +1224,7 @@ def run_doctor(api: Gns3, variant: VariantSpec) -> Evidence:
         return ev
     nodes, links = api.nodes(project_id), api.links(project_id)
     by_name = {node["name"]: node for node in nodes}
-    types = {spec.name: spec.template.node_type for spec in NODES}
+    types = {spec.name: spec.node_type for spec in NODES}
     missing = sorted(set(NODE_NAMES) - set(by_name))
     extra = sorted(set(by_name) - set(NODE_NAMES))
     wrong = sorted(
@@ -1123,6 +1236,9 @@ def run_doctor(api: Gns3, variant: VariantSpec) -> Evidence:
         not (missing or extra or wrong),
         {"missing": missing, "extra": extra, "wrong_compute_or_type": wrong},
     )
+    drift = {name: ROUTER.drift(by_name[name].get("properties", {})) for name in ROUTER_BY_NAME if name in by_name}
+    drift = {name: values for name, values in drift.items() if values}
+    ev.check(f"R1 to R9 run {ROUTER.platform} with {ROUTER.ram} MB RAM and slots {', '.join(ROUTER.slots)}", not drift, drift)
     stopped = sorted(name for name in NODE_NAMES if by_name.get(name, {}).get("status") != "started")
     ev.check(f"all {len(NODES)} nodes started", not stopped, {"not_started": stopped})
     plan = plan_links(links, nodes)
@@ -1143,14 +1259,14 @@ def run_doctor(api: Gns3, variant: VariantSpec) -> Evidence:
         router_ids = {}
         for router in ROUTERS:
             try:
-                router_ids[router.name] = lab.run_json(router.name, "show ip ospf json").get("routerId")
+                router_ids[router.name] = parse_protocols(lab.run(router.name, "show ip protocols")).router_id
             except CONSOLE_FAILURES as error:
                 router_ids[router.name] = f"error: {error}"
         wrong_ids = {name: value for name, value in router_ids.items() if value != ROUTER_BY_NAME[name].router_id}
         ev.check(f"all {len(ROUTERS)} routers report the expected router ID", not wrong_ids, wrong_ids or router_ids)
         report = adjacency_report(lab)
         ev.check(
-            f"{EXPECTED_ADJACENCIES} OSPF neighbor entries are {FULL_STATE} and all {len(ROUTERS)} routers installed {len(LAN_SUBNETS)} LAN routes",
+            f"{EXPECTED_ADJACENCIES} OSPF neighbor entries are {FULL_STATE} and all {len(ROUTERS)} routers installed the {REMOTE_LANS} remote LAN routes",
             report["ready"],
             report,
         )
@@ -1169,50 +1285,45 @@ def ping_check(lab: Consoles, ev: Evidence, source: str, target: str, label: str
     return received, cli_block(output, command)
 
 
-def set_interface(lab: Consoles, router: str, eth: int, up: bool) -> None:
-    for command in ("configure terminal", f"interface eth{eth}", "no shutdown" if up else "shutdown", "end"):
-        lab.run(router, command)
+def set_interface(lab: Consoles, end: WanEnd, up: bool) -> None:
+    for command in ("configure terminal", f"interface {end.port.name}", "no shutdown" if up else "shutdown", "end"):
+        lab.run(end.router, command)
 
 
 def verify_ospf_routing(api: Gns3, project_id: str, variant: VariantSpec, lab: Consoles, ev: Evidence) -> None:
-    summary_phrase = "lists" if variant.multi_area else "has no"
     inter_area_phrase = "has" if variant.multi_area else "has no"
     total = 0
     for name in SHOWCASE_ORDER:
         router = ROUTER_BY_NAME[name]
         areas = router_areas(router, variant)
         outputs = {command: cli_block(lab.run(name, command), command) for command in SHOW_COMMANDS}
-        database_text = outputs["show ip ospf database"]
-        inter_area_routes = outputs["show ip ospf route"].count("N IA ")
-        abr = "This router is an ABR" in outputs["show ip ospf"]
-        ev.check(f"{name} LSDB lists Router Link States", "Router Link States" in database_text)
-        ev.check(f"{name} LSDB {summary_phrase} Summary Link States", ("Summary Link States" in database_text) == variant.multi_area)
-        ev.check(f"{name} OSPF route table {inter_area_phrase} N IA routes", (inter_area_routes > 0) == variant.multi_area, inter_area_routes)
-        ev.check(f"{name} ABR role matches {len(areas)} attached areas", abr == (len(areas) > 1), {"abr": abr})
-        database = lab.run_json(name, "show ip ospf database json")
-        problems = lsdb_problems(router, variant, database)
-        ev.check(f"{name} LSDB router and summary LSAs match the area plan", not problems, problems)
-        count, problems = neighbor_problems(router, lab.run_json(name, "show ip ospf neighbor json"))
+        count, problems = neighbor_problems(router, parse_neighbors(outputs["show ip ospf neighbor"]))
         total += count
         ev.check(f"{name} has {len(expected_neighbor_ids(name))} {FULL_STATE} neighbors", not problems, problems)
-        routes = lab.run_json(name, "show ip route ospf json")
+        routes = parse_routes(outputs["show ip route ospf"])
         problems = route_problems(router, routes)
-        ev.check(f"{name} has all {len(LAN_SUBNETS)} LAN routes with distance {OSPF_DISTANCE}", not problems, problems)
-        problems = interface_problems(router, variant, lab.run_json(name, "show ip ospf interface json"))
-        ev.check(f"{name} OSPF interfaces match role, area, and cost", not problems, problems)
-        process = lab.run_json(name, "show ip ospf json")
+        ev.check(f"{name} has the {REMOTE_LANS} remote LAN routes at distance {OSPF_DISTANCE}", not problems, problems)
+        inter_area_routes = sum(route.code == INTER_AREA for route in routes.values())
+        ev.check(f"{name} route table {inter_area_phrase} {INTER_AREA} routes", (inter_area_routes > 0) == variant.multi_area, inter_area_routes)
+        problems = interface_problems(router, variant, parse_ospf_interfaces(outputs["show ip ospf interface brief"]))
+        ev.check(f"{name} OSPF interfaces match area, cost {OSPF_COST}, and state", not problems, problems)
+        process = parse_protocols(outputs["show ip protocols"])
         problems = process_problems(router, variant, process)
-        ev.check(f"{name} router ID and attached area count", not problems, problems)
+        ev.check(f"{name} router ID, area count, and passive interface", not problems, problems)
+        ev.check(f"{name} ABR role matches {len(areas)} attached areas", process.abr == (len(areas) > 1), {"abr": process.abr})
+        lsdb = parse_lsdb(outputs["show ip ospf database"])
+        problems = lsdb_problems(router, variant, lsdb)
+        ev.check(f"{name} LSDB {ROUTER_LSAS} and {SUMMARY_LSAS} LSAs match the area plan", not problems, problems)
         if name == SHOWCASE_ROUTER:
-            ev.captures.update({f"{name}# {command}": outputs[command] for command in SHOWCASE_CAPTURES})
-            backbone = areas_by_id(database).get(BACKBONE, {})
+            ev.captures.update({f"{name}# {command}": outputs[command] for command in SHOW_COMMANDS})
+            backbone = lsdb.get(BACKBONE, {})
             ev.data.update({
-                "Attached areas": process.get("attachedAreaCounter"),
-                "ABR role": "yes" if abr else "no",
-                f"Area {BACKBONE} Router LSAs": len(backbone.get("routerLinkStates", [])),
-                f"Type 3 Summary LSAs in Area {BACKBONE}": len(backbone.get("summaryLinkStates", [])),
-                "Inter-area N IA routes": inter_area_routes,
-                f"Cost to {FAR_LAN}": (selected_route(routes, FAR_LAN) or {}).get("metric"),
+                "Attached areas": process.areas,
+                "ABR role": "yes" if process.abr else "no",
+                f"Area {BACKBONE} Router LSAs": len(backbone.get(ROUTER_LSAS, [])),
+                f"{SUMMARY_LSAS} LSAs in Area {BACKBONE}": len(backbone.get(SUMMARY_LSAS, [])),
+                f"Inter-area {INTER_AREA} routes": inter_area_routes,
+                f"Cost to {FAR_LAN}": routes[FAR_LAN].metric if FAR_LAN in routes else None,
             })
     ev.check(f"{EXPECTED_ADJACENCIES} {FULL_STATE} adjacencies in total", total == EXPECTED_ADJACENCIES, total)
 
@@ -1247,25 +1358,27 @@ def verify_link_failover(api: Gns3, project_id: str, variant: VariantSpec, lab: 
     near, far, pc = PRIMARY_LINK.a, PRIMARY_LINK.b, FAILOVER_ROUTER.pc_name
     target = FAILOVER_PEER.pc_ip
 
+    def routes_now() -> dict[str, Route]:
+        return parse_routes(lab.run(near.router, "show ip route ospf"))
+
     def route_probe(expected: RouteExpectation):
         def probe() -> tuple[bool, object]:
-            data = lab.run_json(near.router, "show ip route ospf json")
-            return route_matches(data, expected), selected_route(data, expected.prefix)
+            routes = routes_now()
+            return route_matches(routes, expected), describe_route(routes.get(expected.prefix))
         return probe
 
     def recovery_probe() -> tuple[bool, object]:
-        neighbors = lab.run_json(near.router, "show ip ospf neighbor json").get("neighbors", {})
-        routes = lab.run_json(near.router, "show ip route ospf json")
-        states = [entry.get("nbrState") for entry in neighbors.get(FAILOVER_PEER.router_id, [])]
+        states = parse_neighbors(lab.run(near.router, "show ip ospf neighbor")).get(FAILOVER_PEER.router_id, [])
+        routes = routes_now()
         ok = FULL_STATE in states and route_matches(routes, DIRECT_ROUTE)
-        return ok, {"neighbor": states, "route": selected_route(routes, DIRECT_ROUTE.prefix)}
+        return ok, {"neighbor": states, "route": describe_route(routes.get(DIRECT_ROUTE.prefix))}
 
-    before = lab.run_json(near.router, "show ip route ospf json")
-    ev.data["Baseline route"] = describe_route(selected_route(before, DIRECT_ROUTE.prefix))
+    before = routes_now()
+    ev.data["Baseline route"] = describe_route(before.get(DIRECT_ROUTE.prefix))
     ok = ev.check(
-        f"before fault {near.router} reaches {DIRECT_ROUTE.prefix} at [110/20] via {DIRECT_ROUTE.nexthop} {DIRECT_ROUTE.interface}",
+        f"before fault {near.router} reaches {DIRECT_ROUTE.prefix} at {DIRECT_ROUTE.label}",
         route_matches(before, DIRECT_ROUTE),
-        selected_route(before, DIRECT_ROUTE.prefix),
+        ev.data["Baseline route"],
     )
     received, _ = ping_check(lab, ev, pc, target, "before fault ")
     ev.data["Ping loss before fault"] = f"{loss_percent(PING_COUNT, received)}%"
@@ -1273,12 +1386,12 @@ def verify_link_failover(api: Gns3, project_id: str, variant: VariantSpec, lab: 
         return
     try:
         for end in (near, far):
-            set_interface(lab, end.router, end.eth, up=False)
+            set_interface(lab, end, up=False)
         converged, route, seconds = poll(route_probe(BACKUP_ROUTE), FAILOVER_TIMEOUT)
-        ev.data["Failover route"] = describe_route(route)
+        ev.data["Failover route"] = route
         ev.data["Failover time (s)"] = seconds
         ev.check(
-            f"after fault {near.router} reaches {BACKUP_ROUTE.prefix} at [110/30] via {BACKUP_ROUTE.nexthop} {BACKUP_ROUTE.interface}",
+            f"after fault {near.router} reaches {BACKUP_ROUTE.prefix} at {BACKUP_ROUTE.label}",
             converged,
             {"seconds": seconds, "route": route},
         )
@@ -1288,11 +1401,11 @@ def verify_link_failover(api: Gns3, project_id: str, variant: VariantSpec, lab: 
         ev.data["Ping loss during fault"] = f"{loss_percent(PING_COUNT, received)}%"
     finally:
         for end in (near, far):
-            set_interface(lab, end.router, end.eth, up=True)
+            set_interface(lab, end, up=True)
         recovered, state, seconds = poll(recovery_probe, RECOVERY_TIMEOUT)
         ev.data["Recovery time (s)"] = seconds
         ev.check(
-            f"after recovery {FAILOVER_PEER.router_id} is {FULL_STATE} and {DIRECT_ROUTE.prefix} is back at [110/20] via {DIRECT_ROUTE.nexthop}",
+            f"after recovery {FAILOVER_PEER.router_id} is {FULL_STATE} and {DIRECT_ROUTE.prefix} is back at {DIRECT_ROUTE.label}",
             recovered,
             {"seconds": seconds, "state": state},
         )
@@ -1319,7 +1432,7 @@ def verify_persistence(api: Gns3, project_id: str, variant: VariantSpec, lab: Co
     ev.check(f"all {len(NODE_NAMES)} consoles answer after restart", not pending, pending)
     report = wait_for_adjacencies(lab, deadline)
     ev.data["Convergence time (s)"] = round(time.monotonic() - restarted_at, 1)
-    ev.check(f"{EXPECTED_ADJACENCIES} {FULL_STATE} adjacencies and all LAN routes installed after restart", report["ready"], report)
+    ev.check(f"{EXPECTED_ADJACENCIES} {FULL_STATE} adjacencies and the {REMOTE_LANS} remote LAN routes installed after restart", report["ready"], report)
     intact = 0
     for router in ROUTERS:
         problems = running_config_problems(router, variant, lab.run(router.name, "show running-config"))
@@ -1427,7 +1540,7 @@ def render_link_failover(runs: list[VariantRun]) -> list[str]:
     lines = [
         "## Link failure convergence and recovery",
         "",
-        f"Each project shut down `eth{near.eth}` on `{near.router}` and `eth{far.eth}` on `{far.router}`, and then brought both ports back up.",
+        f"Each project shut down `{near.port.name}` on `{near.router}` and `{far.port.name}` on `{far.router}`, and then brought both ports back up.",
         "",
         *metric_table(runs, "link-failover"),
     ]
@@ -1546,7 +1659,12 @@ def per_variant(variants: tuple[VariantSpec, ...], action: Callable[[VariantSpec
 def plan_variant(api: Gns3, variant: VariantSpec) -> dict:
     project_id = resolve_project(api, variant)
     project = api.project(project_id) if project_id else None
-    plan = {"ok": True}
+    template = router_template(api)
+    problem = template_problem(template)
+    plan = {
+        "ok": not problem,
+        "router_template": problem or {"template_id": template["template_id"], "name": template["name"]},
+    }
     if project is None:
         plan["project"] = {
             "status": "missing_or_unloaded",
@@ -1572,13 +1690,17 @@ def plan_variant(api: Gns3, variant: VariantSpec) -> dict:
 
 
 def reconcile_variant(api: Gns3, variant: VariantSpec, timeout: float) -> dict:
+    template = router_template(api)
+    problem = template_problem(template)
+    if problem:
+        raise Gns3Error(f"router template: {problem}")
     variant.project_dir.mkdir(parents=True, exist_ok=True)
     project_id = resolve_project(api, variant, allow_create=True)
     project = open_project(api, project_id)
     if not project.get("show_interface_labels"):
         api.call("PUT", f"/v2/projects/{project_id}", {"show_interface_labels": True})
     node_plan = plan_nodes(api.nodes(project_id))
-    apply_node_plan(api, project_id, node_plan)
+    apply_node_plan(api, project_id, node_plan, {ROUTER.node_type: template["template_id"], VPCS_NODE_TYPE: VPCS_TEMPLATE_ID})
     nodes = api.nodes(project_id)
     link_plan = plan_links(api.links(project_id), nodes)
     apply_link_plan(api, project_id, link_plan, nodes)
@@ -1595,8 +1717,8 @@ def reconcile_variant(api: Gns3, variant: VariantSpec, timeout: float) -> dict:
         for router in ROUTERS:
             configure_pc(lab, router)
         summary["configured"] = [*(router.name for router in ROUTERS), *(router.pc_name for router in ROUTERS)]
-        convergence = converge(api, project_id, variant, lab, timeout)
-    return {**summary, **convergence, "ok": convergence["adjacencies"]["ready"] and not node_plan["unexpected"]}
+        report = wait_for_adjacencies(lab, time.monotonic() + timeout)
+    return {**summary, "adjacencies": report, "ok": report["ready"] and not node_plan["unexpected"]}
 
 
 def command_reconcile(args: argparse.Namespace) -> int:
@@ -1619,9 +1741,9 @@ def launch_variant(api: Gns3, variant: VariantSpec, timeout: float) -> dict:
     started = start_nodes(api, project_id, nodes)
     with Consoles(api.nodes(project_id)) as lab:
         pending = wait_for_consoles(lab, NODE_NAMES, time.monotonic() + timeout)
-        convergence = converge(api, project_id, variant, lab, timeout)
-    ok = not pending and convergence["adjacencies"]["ready"]
-    return {"ok": ok, "project_id": project_id, "started": started, "consoles_not_ready": pending, **convergence}
+        report = wait_for_adjacencies(lab, time.monotonic() + timeout)
+    ok = not pending and report["ready"]
+    return {"ok": ok, "project_id": project_id, "started": started, "consoles_not_ready": pending, "adjacencies": report}
 
 
 def command_launch(args: argparse.Namespace) -> int:
@@ -1713,7 +1835,7 @@ def command_cleanup(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="verify_network_fac.py",
-        description="Reconcile, launch, check, and verify the network_fac Multi-Area and network_fac_single Single-Area OSPFv2 labs in GNS3.",
+        description="Reconcile, launch, check, and verify the network_fac Multi-Area and network_fac_single Single-Area OSPFv2 labs on Dynamips c7200 routers in GNS3.",
     )
     target = argparse.ArgumentParser(add_help=False)
     target.add_argument(

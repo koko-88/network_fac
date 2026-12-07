@@ -4,7 +4,7 @@ This directory is the maintained source for verifying the user-visible behavior 
 
 ## Baseline preconditions
 
-- GNS3 2.2.61 runs on the host, and the GNS3 VM is connected as compute `vm`.
+- The local GNS3 server is running, and compute `local` is connected.
 - `reconcile --project <key>` has built the lab, or `launch --project <key>` has started an existing build.
 - `doctor --project <key>` reports `"ok": true` for each project that you plan to drive.
 - No other command of this script is running, and no one is typing in a GNS3 console.
@@ -15,7 +15,7 @@ This directory is the maintained source for verifying the user-visible behavior 
 - Pick the lab with `--project multi` for `network_fac`, `--project single` for `network_fac_single`, or `--project both`. The default is `both`, which drives `network_fac` first.
 - Start every recipe from the healthy baseline. `link-failover` and `persistence` restore that baseline at the end.
 - Treat every command as literal. Keep node names, IP addresses, and flags unchanged.
-- Router commands run in FRR `vtysh` on `R1` to `R9`. Host commands run in VPCS on `PC1` to `PC9`.
+- Router commands run in Cisco IOS on `R1` to `R9`. Host commands run in VPCS on `PC1` to `PC9`.
 - Run `cleanup` after an interrupted run.
 
 ## Proof and skip reporting
@@ -41,7 +41,7 @@ Keep implementation details out of the map. Name only user paths, stable handles
 
 ## Features
 
-- [OSPF routing](./ospf-routing.md) is feature ID `ospf-routing`. It covers adjacencies, routes, interface areas, the ABR role, and the LSDB on all 9 routers of each project. It also covers the `R2` comparison between the two projects.
+- [OSPF routing](./ospf-routing.md) is feature ID `ospf-routing`. It covers `FULL/-` adjacencies, the 8 remote LAN routes at distance `110`, interface area and cost `1`, the ABR line, and `Router` and `Summary Net` LSAs on all 9 routers. It also records the `R2` comparison, including the cost to `192.168.9.0/24`.
 - [LAN end-to-end reachability](./lan-end-to-end-reachability.md) is feature ID `lan-reachability`. It covers VPCS addressing and all 36 distinct LAN pairs.
-- [Link failure convergence](./link-failure-convergence.md) is feature ID `link-failover`. It covers the fault on the `R1` to `R2` link, the backup path through `R3`, and recovery.
-- [Config persistence](./config-persistence.md) is feature ID `persistence`. It covers a sequential stop and start of the 18 nodes with no new config.
+- [Link failure convergence](./link-failure-convergence.md) is feature ID `link-failover`. It covers the fault on `FastEthernet1/0` between `R1` and `R2`, the backup path `[110/3] via 10.0.13.2 FastEthernet1/1`, and recovery of `[110/2] via 10.0.12.2 FastEthernet1/0`.
+- [Config persistence](./config-persistence.md) is feature ID `persistence`. It covers a stop and start of the 18 nodes, one node per request, with no new config commands.

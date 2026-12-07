@@ -1,0 +1,9 @@
+# Disk images stay on disk and stay out of commits.
+*.image
+*.iso
+*.qcow2
+*.ova
+*.vdi
+*.vmdk
+*.vhd
+*.md5sum

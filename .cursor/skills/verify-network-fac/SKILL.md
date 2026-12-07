@@ -1,12 +1,12 @@
 ---
 name: verify-network-fac
-description: Builds and verifies the two GNS3 OSPFv2 labs from specs.md, the Multi-Area project network_fac and the Single-Area project network_fac_single. Drives the GNS3 REST API, FRR vtysh router consoles, and VPCS host consoles to prove OSPF adjacencies, areas, LSDB contents, routes, LAN pings, link failover, and restart persistence, and writes one Markdown report. Use when building, checking, comparing, or demonstrating the Dr. Emad faculty network project.
+description: Builds and verifies the two GNS3 OSPFv2 labs from specs.md, the Multi-Area project network_fac and the Single-Area project network_fac_single. Drives the GNS3 REST API and Cisco IOS and VPCS consoles on the local compute to prove OSPF adjacencies, areas, LSDB contents, routes, LAN pings, link failover, and restart persistence, and writes one Markdown report. Use when building, checking, comparing, or demonstrating the Dr. Emad faculty network project.
 disable-model-invocation: true
 ---
 
 # Verify network_fac and network_fac_single
 
-`scripts/verify_network_fac.py` builds and checks two GNS3 projects that share one physical topology. `network_fac` runs Multi-Area OSPF in 3 areas, and `network_fac_single` runs Single-Area OSPF with every router in `area 0`. Both projects have 9 FRR routers, 9 VPCS hosts, and 20 links with the same ports, addresses, router IDs, and canvas positions. The script encodes `specs.md` as one typed model. A `VariantSpec` holds only what differs between the projects, which is the area of each interface, the canvas zones, and the project name and ID. Every assertion and every router command comes from that model.
+`scripts/verify_network_fac.py` builds and checks two GNS3 projects that share one physical topology. `network_fac` runs Multi-Area OSPF in 3 areas. `network_fac_single` runs Single-Area OSPF with every router in `area 0`. Both projects have 9 Dynamips `c7200` routers, 9 VPCS hosts, and 20 links with the same ports, addresses, router IDs, and canvas positions. The script encodes `specs.md` as one typed model. A `VariantSpec` holds only what differs between the projects, which is the area of each interface, the canvas zones, and the project name and ID. Every assertion and every router command comes from that model.
 
 Run every command from the repository root.
 
@@ -34,7 +34,7 @@ The script finds each project by name in `GET /v2/projects`. When the name appea
 
 ## Isolation
 
-The lab runs on one GNS3 server on `localhost:3080` with one GNS3 VM as `compute_id: vm`. With `--project both`, the script handles `network_fac` first and `network_fac_single` second.
+The lab runs on one local GNS3 server. Router and VPCS nodes use `compute_id` `local`. With `--project both`, the script handles `network_fac` first and `network_fac_single` second.
 
 - Run one command at a time. Do not start `reconcile`, `launch`, `verify`, or `cleanup` while another command is running.
 - Do not type in GNS3 GUI consoles during a run. The GUI and the script share the same router and VPCS console, so typed text breaks prompt matching.
@@ -46,7 +46,7 @@ The script reads `GNS3_SERVER_URL`, `GNS3_USERNAME`, and `GNS3_PASSWORD` first. 
 
 ## Launch
 
-Start GNS3 and the GNS3 VM first. Then pick the path that matches the state of the lab.
+Start the local GNS3 server first. Then pick the path that matches the state of the lab.
 
 To build or repair a lab from `specs.md`, run the plan first and then apply it.
 
@@ -55,19 +55,22 @@ python .cursor/skills/verify-network-fac/scripts/verify_network_fac.py reconcile
 python .cursor/skills/verify-network-fac/scripts/verify_network_fac.py reconcile --project both
 ```
 
-`reconcile --dry-run` sends GET requests only and opens no console. For each project, its JSON lists the project state and the nodes to create, rename, move, and start. It also lists the links to delete, create, and repair, the drawings to delete and create, and the full `vtysh` and VPCS command blocks. The value of `expected.drawings` is `6` for `network_fac` and `2` for `network_fac_single`. A project that the server has not loaded shows `"status": "missing_or_unloaded"` and `"create_or_load": true`.
+`reconcile --dry-run` sends GET requests only and opens no console. For each project, its JSON lists the resolved router template, the project state, and the nodes to create, rename, move, and start. It also lists the links to delete, create, and repair, the drawings to delete and create, and the Cisco IOS and VPCS command blocks. The value of `expected.drawings` is `6` for `network_fac` and `2` for `network_fac_single`. A project that the server has not loaded shows `"status": "missing_or_unloaded"` and `"create_or_load": true`.
 
-`reconcile` applies these steps to each selected project in order. Each step reads the current state and applies only the difference, so a second run changes nothing.
+`reconcile` applies these steps to each selected project in order. Each step reads the current state and applies only the difference, so a second run changes nothing when the lab already matches.
 
-1. It finds, loads, or creates the project, opens it, and sets `show_interface_labels` to `true`.
-2. It creates missing `R1` to `R9` one at a time from template `FRRDockerLite` and creates missing `PC1` to `PC9` from template `VPCS` on compute `vm`. It fixes drifted names and canvas coordinates.
-3. It deletes links that are not in the spec and creates the missing ones. It clears `suspend` and packet filters.
-4. It replaces stray canvas drawings with the area zones of the project. `network_fac` gets 3 rectangles and 3 titles for `Area 1`, `Area 0 (Backbone)`, and `Area 2`. `network_fac_single` gets 1 rectangle and 1 title for `Area 0 (Single-Area OSPF)`.
-5. It starts the 18 nodes one at a time. It configures all 9 routers with the areas of the project and runs `write memory`. It removes stray `ip address`, `network`, and `ospf router-id` lines first, so it can move a router from one area plan to the other.
-6. It configures all 9 VPCS hosts with `ip` and `save`.
-7. It waits for 22 `Full/-` OSPF neighbor entries and all 9 LAN routes on all 9 routers. If fewer than 22 entries are `Full/-` at the timeout, it stops and starts each router that still misses a `Full/-` neighbor, one at a time, and waits once more.
+1. It resolves the Dynamips template at runtime. The template `template_type` is `dynamips`, and the script picks the template whose image file is `c7200-adventerprisek9-mz.153-3.XB12.image`. If no image matches, it picks the template named `c7200`. It then checks platform `c7200`, RAM `512`, and slots `C7200-IO-FE`, `PA-2FE-TX`, `PA-2FE-TX`. There is no router template UUID in the script. A missing or drifted template raises an error and stops the project.
+2. It finds, loads, or creates the project, opens it, and sets `show_interface_labels` to `true`.
+3. It creates missing `R1` to `R9` from that template and missing `PC1` to `PC9` from VPCS template `19021f99-e36f-394d-b4a1-8aaa902ab9cc`. Every create sends `compute_id` `local`. It creates, renames, and moves one node per request.
+4. It deletes links that are not in the spec and creates the missing ones. It clears `suspend` and packet filters.
+5. It replaces stray canvas drawings with the area zones of the project. `network_fac` gets 3 rectangles and 3 titles for `Area 1`, `Area 0 (Backbone)`, and `Area 2`. `network_fac_single` gets 1 rectangle and 1 title for `Area 0 (Single-Area OSPF)`.
+6. It starts each of the 18 nodes that is not already started, one node per request.
+7. It waits up to `--convergence-timeout` seconds (default `90`) for every console. If a console stays silent, it returns `"ok": false` and does not send config.
+8. It configures all 9 routers for the project areas and ends each router with `write memory`. On each interface it writes `ip address` with a dotted mask. On each WAN interface it also writes `ip ospf network point-to-point`. Under `router ospf 1` it writes `router-id`, `passive-interface FastEthernet0/0`, and `network` lines with a wildcard mask. It sends `no shutdown` on `FastEthernet0/0` and on every WAN port. It does not send `ip ospf cost`. Before writing a block, it removes stray lines that start with `ip address `, `network `, or `passive-interface `.
+9. It configures all 9 VPCS hosts with `ip <address>/24 <gateway>` and `save`.
+10. It waits up to another `--convergence-timeout` seconds for 22 `FULL/-` OSPF neighbor entries and for the 8 remote LAN routes on all 9 routers. It does not start a router a second time when that wait ends early.
 
-The lab is ready when `reconcile` exits `0` and each project shows `"ok": true` and `"adjacencies": {"ready": true, "full": 22, ...}`. The `"restarted"` field lists any router that step 7 restarted.
+The lab is ready when `reconcile` exits `0` and each project shows `"ok": true` and `"adjacencies": {"ready": true, "full": 22, ...}`.
 
 To start a lab that is already built, run `launch`.
 
@@ -75,7 +78,7 @@ To start a lab that is already built, run `launch`.
 python .cursor/skills/verify-network-fac/scripts/verify_network_fac.py launch --project both --timeout 90
 ```
 
-`launch` loads and opens each project and starts stopped nodes one at a time. It sends no config. It waits until every router answers in `vtysh`, every VPCS shows its prompt, and the lab has 22 `Full/-` neighbor entries. If fewer than 22 entries are `Full/-` at the timeout, it stops and starts each stalled router once and waits again. The `"restarted"` field lists those routers. `launch` exits `1` and prints `missing_nodes` when the topology is incomplete. Run `reconcile` in that case.
+`launch` loads and opens each project and starts each stopped node with its own request. It sends no config. It waits for consoles, then waits for 22 `FULL/-` neighbor entries and the 8 remote LAN routes. Each wait uses `--timeout` (default `90`) from the moment that wait starts. `launch` exits `1` and prints `missing_nodes` when a spec node is absent. Run `reconcile` in that case.
 
 To tear down, run `cleanup --stop-nodes`. See [Cleanup](#cleanup).
 
@@ -87,15 +90,19 @@ Run `doctor` first whenever anything looks wrong.
 python .cursor/skills/verify-network-fac/scripts/verify_network_fac.py doctor --project both
 ```
 
-`doctor` is read-only. Its API client refuses every request that is not a GET, so it never loads or opens a project. It sends only `show` commands to the consoles. It checks these conditions for each project:
+`doctor` is read-only. Its API client refuses every request that is not a GET, so it never loads or opens a project. It sends only `show` commands to the consoles. For each project it checks these conditions in order.
 
-- The GNS3 server answers and compute `vm` is connected.
-- The project is loaded and open. The check is named `network_fac opened` or `network_fac_single opened`.
-- Exactly the 18 expected nodes exist on `vm`, and all of them are `started`.
+- The GNS3 server answers.
+- Compute `local` is connected.
+- The resolved Dynamips `c7200` template matches image `c7200-adventerprisek9-mz.153-3.XB12.image`, RAM `512`, and slots `C7200-IO-FE`, `PA-2FE-TX`, `PA-2FE-TX`.
+- The project is loaded and open. The check is named `network_fac opened` or `network_fac_single opened`. A failed open check stops the remaining checks for that project.
+- Exactly the 18 expected nodes exist on compute `local`.
+- `R1` to `R9` run `c7200` with `512` MB RAM and slots `C7200-IO-FE`, `PA-2FE-TX`, `PA-2FE-TX`.
+- All 18 nodes are `started`.
 - Exactly the 20 expected links exist, and none is suspended or filtered.
 - No two nodes are closer than 80 px on the canvas.
-- Each router reports its router ID, from `1.1.1.1` to `9.9.9.9`.
-- All 22 expected OSPF neighbor entries are `Full/-` and all 9 routers installed all 9 LAN routes.
+- Each router reports its router ID, from `1.1.1.1` to `9.9.9.9`, in `show ip protocols`.
+- All 22 expected OSPF neighbor entries are `FULL/-`, and all 9 routers have the 8 remote LAN routes at distance `110`.
 
 A project with `"ok": true` is worth driving. Each failed check carries a `detail` field that names the missing node, link, or neighbor. A project that the server has not loaded fails its `opened` check with the detail `project not loaded on GNS3 server`.
 
@@ -111,27 +118,31 @@ python .cursor/skills/verify-network-fac/scripts/verify_network_fac.py verify --
 python .cursor/skills/verify-network-fac/scripts/verify_network_fac.py verify --project both --feature all
 ```
 
-`verify` runs `doctor` on each project first. If `doctor` fails on a project, the script records the failure for every requested feature of that project and does not drive it.
+`verify` runs `doctor` on each project first. If `doctor` fails on a project, the script records the failure for every requested feature of that project and does not drive it. The failed feature check is `doctor healthy before driving`.
 
-The script uses these stable handles:
+The script uses these stable handles.
 
-- GNS3 node names `R1` to `R9` and `PC1` to `PC9`. Router port `ethN` is GNS3 `adapter_number` N with `port_number` 0.
+- GNS3 node names `R1` to `R9` and `PC1` to `PC9`.
+- IOS names `FastEthernet0/0` (adapter `0`, port `0`), `FastEthernet1/0` (adapter `1`, port `0`), `FastEthernet1/1` (adapter `1`, port `1`), `FastEthernet2/0` (adapter `2`, port `0`), and `Loopback0`.
 - Console address and port from `console_host` and `console` in `GET /v2/projects/<project_id>/nodes`.
-- The FRR prompt `R<n>#`, or `R<n>(config...)#` in config mode. The VPCS prompt is `PC<n>>`.
-- The FRR JSON commands `show ip ospf neighbor json`, `show ip route ospf json`, `show ip ospf interface json`, `show ip ospf json`, and `show ip ospf database json`.
-- The FRR text lines `This router is an ABR`, `Router Link States`, `Summary Link States`, and `N IA`.
-- VPCS `ping <ip> -c 3`. The script counts the `bytes from <ip> icmp_seq=` reply lines, because VPCS prints no loss summary.
+- The IOS prompt `R<n>#`. A prompt that contains parentheses is config mode, and the script sends `end` before `terminal length 0`. The VPCS prompt is `PC<n>>`.
+- The IOS show commands `show ip ospf neighbor`, `show ip route ospf`, `show ip ospf interface brief`, `show ip protocols`, and `show ip ospf database`.
+- Neighbor text `FULL/  -`, stored as `FULL/-`.
+- Inter-area route code `O IA`.
+- LSDB headings `Router Link States` and `Summary Net Link States`.
+- The ABR line `It is an area border router`.
+- VPCS `ping <ip> -c 3`. The script counts `bytes from <ip> icmp_seq=` reply lines.
 
 ## Report
 
 Each `verify` run writes one Markdown file, `artifacts/verification-report.md` under the repository root. Pass `--report-file <path>` to write it to another path. The script first writes `verification-report.md.tmp` in the same folder and then renames it over the report, so a crash never leaves a partial report. It writes no JSON files, no text transcripts, and no subfolders. Each run replaces the whole report, so run `verify --project both --feature all` to get every section.
 
-The report has these sections in this order:
+The report has these sections in this order.
 
 1. `# OSPF verification report` gives the time, the GNS3 server version, the compute host, and an executive summary table with one row for each project.
 2. `## Topology and health check` lists every `doctor` check for each project.
-3. `## Multi-Area OSPF control plane (network_fac)` and `## Single-Area OSPF control plane (network_fac_single)` come from `ospf-routing`. Each section gives the pass count and the `R2` output of `show ip ospf`, `show ip ospf neighbor`, `show ip ospf database`, and `show ip ospf route`.
-4. `## Multi-Area and Single-Area comparison on R2` appears when `ospf-routing` ran on both projects. It compares the attached areas, the ABR role, the Router LSAs and Type 3 Summary LSAs in `Area 0.0.0.0`, the `N IA` routes, and the cost to `192.168.9.0/24`.
+3. `## Multi-Area OSPF control plane (network_fac)` and `## Single-Area OSPF control plane (network_fac_single)` come from `ospf-routing`. Each section gives the pass count and the `R2` output of the five IOS show commands.
+4. `## Multi-Area and Single-Area comparison on R2` appears when `ospf-routing` ran on both projects. It records attached areas, the ABR role, `Area 0.0.0.0` Router LSAs, `Summary Net` LSAs in `Area 0.0.0.0`, inter-area `O IA` routes, and the cost to `192.168.9.0/24`. The script records that cost and does not require it to equal a fixed number.
 5. `## End-to-end LAN reachability` comes from `lan-reachability`.
 6. `## Link failure convergence and recovery` comes from `link-failover`.
 7. `## Cold restart configuration persistence` comes from `persistence`.
@@ -139,9 +150,9 @@ The report has these sections in this order:
 
 The stdout JSON of `verify` gives `"report_file"` and, for each project, the pass count and the failed check names of each feature.
 
-A proof meets these standards:
+A proof meets these standards.
 
-- It drives the real lab through the consoles that the student uses during the discussion. It uses no mocks and no internal shortcuts.
+- It drives the real lab through the consoles that the student uses during the discussion.
 - It records the action and the resulting state. `link-failover` records the route before the fault, during the fault, and after recovery.
 - It checks side effects with a second view. `persistence` reads `show running-config` and VPCS `show ip` after a full stop and start.
 - `doctor` and `reconcile --dry-run` send GET requests only. The client raises an error for any other method, and the dry run opens no console.
@@ -153,27 +164,31 @@ python .cursor/skills/verify-network-fac/scripts/verify_network_fac.py cleanup -
 python .cursor/skills/verify-network-fac/scripts/verify_network_fac.py cleanup --project both --stop-nodes
 ```
 
-`cleanup` clears `suspend` and packet filters on the 20 spec links of each project. It sends `no shutdown` to `eth0` and to each WAN port on every running router. With `--stop-nodes`, it also stops the 18 spec nodes one at a time. It never deletes nodes, links, drawings, or files, and it leaves `artifacts/verification-report.md` untouched. Its JSON names that file in `"report_file"`. The script creates no scratch state, so there is nothing else to remove.
+`cleanup` clears `suspend` and packet filters on the spec links of each project. On every router console it can open, it sends `no shutdown` to `FastEthernet0/0` and to each WAN port. It does not change `Loopback0`. With `--stop-nodes`, it also stops each of the 18 spec nodes that is not already stopped, one node per request. It never deletes nodes, links, drawings, or files, and it leaves `artifacts/verification-report.md` untouched. Its JSON names that file in `"report_file"`. The script creates no scratch state, so there is nothing else to remove. A router console that does not answer is listed in `"skipped"`, and the command still returns `"ok": true`.
 
 Run `cleanup` after any interrupted `link-failover` run.
 
 ## Helpers
 
-`scripts/verify_network_fac.py` uses only the Python 3.14 standard library. It implements Telnet directly on `socket`, because Python 3.14 has no `telnetlib`.
+`scripts/verify_network_fac.py` uses the Python standard library. It implements Telnet on `socket`.
 
 - `reconcile [--project <key>] [--dry-run] [--convergence-timeout 90]` builds or repairs the labs and waits for convergence.
 - `launch [--project <key>] [--timeout 90]` starts the built labs and waits for convergence.
 - `doctor [--project <key>]` runs the read-only health check.
 - `verify [--project <key>] --feature <ospf-routing|lan-reachability|link-failover|persistence|all> [--report-file <path>]` drives features and writes the report.
-- `cleanup [--project <key>] [--stop-nodes]` clears link faults and brings spec interfaces back up.
+- `cleanup [--project <key>] [--stop-nodes]` clears link faults and brings LAN and WAN interfaces back up.
 
 The value of `<key>` is `multi`, `single`, or `both`, and the default is `both`. Run `python .cursor/skills/verify-network-fac/scripts/verify_network_fac.py <command> --help` for the flags of one command.
 
 ## Gotchas
 
-- FRR consoles take a bare carriage return. A `\r\n` line ending counts as two Enter presses and prints two prompts. VPCS takes `\r\n` and prints one prompt.
-- `watchfrr` writes log lines such as `watchfrr[114]: [HKQ2F-8D0MY] Thread Starvation: {...}` to the router console at any time. The script removes them before it matches prompts or parses JSON.
-- `reconcile` runs `write memory` and VPCS `save`, so it changes the saved startup config on purpose. `link-failover` never runs `write memory`.
-- Template `FRRDockerLite` is bound to compute `vm`. The script sends no `compute_id` for routers and creates them one at a time, because parallel Docker creation can time out. Template `VPCS` has no compute, so the script sends `compute_id: vm` for hosts.
-- Never start or stop all Docker routers in parallel. The bulk call `POST /v2/projects/<project_id>/nodes/stop` and **Start/Resume all nodes** in the GNS3 GUI can leave one side of a `ubridge` link detached, and both neighbors then stay in `Init/-`. The script starts and stops each node with its own call, and `launch` and `reconcile` restart a stalled router once.
-- After you start all nodes in the GNS3 GUI, wait about 15 seconds or confirm that all 9 LAN routes appear in `show ip route ospf` before you ping another LAN. In `network_fac`, OSPF `lsaMinIntervalMsecs` delays Type 3 summary LSAs by up to 5 seconds after neighbors reach `Full/-`.
+- IOS consoles take a bare carriage return. A CR LF line ending counts as two Enter presses. VPCS takes CR LF and prints one prompt.
+- The script removes IOS log lines that match `%FACILITY-severity-MNEMONIC` before it matches prompts or parses show output.
+- At wake-up the script answers `[yes/no]:` with `no`, sends Enter at `RETURN to get started!`, and sends `enable` at the user EXEC prompt. It then sends `terminal length 0`.
+- `reconcile` runs `write memory` and VPCS `save`, so it changes the saved startup config on purpose. `link-failover` does not run `write memory`.
+- The router template is resolved when the command runs. `doctor` fails when the server has no matching Dynamips template, or when the image, RAM, or slots differ from the contract in section 1 of `specs.md`.
+- `show ip ospf neighbor` prints `FULL/  -`. The script stores that state as `FULL/-`.
+- A numeric area such as `0` in `show ip ospf interface brief`, and the same form in a `show ip ospf database` heading, is read as `0.0.0.0`.
+- The route check requires the 8 remote LAN prefixes at administrative distance `110`. It does not treat the connected LAN as one of those routes.
+- The `R2` comparison records the metric of `192.168.9.0/24`. No check requires that metric to be a particular number.
+- `show ip ospf interface brief` must show cost `1` on every OSPF interface, including `Loopback0`. The generated config has no `ip ospf cost` line.

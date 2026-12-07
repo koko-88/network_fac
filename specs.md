@@ -9,13 +9,15 @@
 
 | Component | Technology and version | Purpose |
 | --- | --- | --- |
-| Host OS | Windows 10 | تشغيل واجهة GNS3 وأدوات التحكم |
+| Host OS | Windows 10 | تشغيل واجهة GNS3 والسيرفر المحلي وأدوات التحكم |
 | Network simulator | GNS3 2.2.61 | رسم ومحاكاة الطوبولوجيا في مشروعي `network_fac` و`network_fac_single` |
-| Virtualization | Oracle VM VirtualBox | استضافة GNS3 VM |
-| Compute server | GNS3 VM 2.2.61 (`compute_id: vm`) | تشغيل حاويات الراوترات وأجهزة VPCS |
-| Router template | `FRRDockerLite` (`gns3/frr:latest`, FRR 10.3) | تشغيل الراوترات بوضع `FRR_PROFILE=lite` |
-| End-host template | `VPCS` | تمثيل جهاز واحد في كل شبكة LAN لاختبار `ping` |
-| Routing CLI | FRR `vtysh` | ضبط العناوين وبروتوكول OSPFv2 وحفظها بـ `write memory` |
+| Compute server | GNS3 local server (`compute_id: local`) | تشغيل الراوترات وأجهزة VPCS على نفس جهاز Windows |
+| Router emulator | Dynamips (`node_type: dynamips`) | تشغيل صورة Cisco IOS لكل راوتر |
+| Router platform | `c7200` بذاكرة `RAM 512` وصورة `c7200-adventerprisek9-mz.153-3.XB12.image` | منصة Cisco 7200 لجميع الراوترات التسعة |
+| Router slots | `slot0` = `C7200-IO-FE` و`slot1` = `PA-2FE-TX` و`slot2` = `PA-2FE-TX` | توفير أربعة منافذ FastEthernet لكل راوتر |
+| Router template | قالب Dynamips يحدد وقت التشغيل بالصورة السابقة أو بالاسم `c7200` | لا يثبت معرف القالب في المشروع، ويفشل فحص `doctor` إذا لم يجد السيرفر هذا القالب |
+| End-host template | `VPCS` (`19021f99-e36f-394d-b4a1-8aaa902ab9cc`) على `compute_id: local` | تمثيل جهاز واحد في كل شبكة LAN لاختبار `ping` |
+| Routing CLI | Cisco IOS | ضبط العناوين وبروتوكول OSPFv2 وحفظها بـ `write memory` |
 | Routing protocol | OSPFv2 for IPv4 only | تنفيذ التوجيه أحادي المنطقة ومتعدد المناطق والمقارنة بينهما |
 | Verification report | `artifacts/verification-report.md` | ملف Markdown موحد يوثق نتائج الفحص والمقارنة بين المشروعين |
 
@@ -31,27 +33,30 @@
 
 ## 3. تصميم الطوبولوجيا وتوزيع المناطق والمنافذ
 
-تتكون كل شبكة في المشروعين من 9 راوترات و9 أجهزة `VPCS` و20 وصلة مقسمة إلى 9 وصلات LAN و9 وصلات داخل المثلثات ووصلتين بين المثلث الأوسط والمثلثين الجانبيين:
+تتكون كل شبكة في المشروعين من 9 راوترات و9 أجهزة `VPCS` و20 وصلة مقسمة إلى 9 وصلات LAN و9 وصلات داخل المثلثات ووصلتين بين المثلث الأوسط والمثلثين الجانبيين. لا يوجد أي Ethernet switch في الطوبولوجيا، ويتصل كل جهاز `VPCS` مباشرة بمنفذ الـ LAN على الراوتر الخاص به:
 
 - **المثلث الأوسط.** يضم `R1` و`R2` و`R3`، ويعمل في `area 0` داخل المشروعين.
 - **المثلث الأيسر.** يضم `R4` و`R5` و`R6` ويتصل بالمثلث الأوسط عبر وصلة `R2` إلى `R4`. يعمل هذا الجزء في `area 1` داخل `network_fac` فيكون `R2` هو الـ `ABR`، بينما يعمل في `area 0` داخل `network_fac_single` فيكون `R2` راوتر داخلي عادي.
 - **المثلث الأيمن.** يضم `R7` و`R8` و`R9` ويتصل بالمثلث الأوسط عبر وصلة `R3` إلى `R7`. يعمل هذا الجزء في `area 2` داخل `network_fac` فيكون `R3` هو الـ `ABR`، بينما يعمل في `area 0` داخل `network_fac_single` فيكون `R3` راوتر داخلي عادي.
 
-تتبع المنافذ قاعدة موحدة على جميع الراوترات في المشروعين، وفي GNS3 يقابل كل منفذ `ethN` على `FRRDockerLite` القيمة `adapter_number = N` مع `port_number = 0`:
+تتبع المنافذ قاعدة موحدة على جميع الراوترات في المشروعين. يحدد الجدول التالي اسم كل منفذ في Cisco IOS وقيمتي `adapter_number` و`port_number` المقابلتين له في GNS3، وتستخدم الوصلات هذه القيم نفسها:
 
-- المنفذ `eth0` (`adapter 0`) مخصص دائماً لشبكة الـ LAN المتصلة بجهاز `VPCS` (`adapter 0, port 0`).
-- المنفذان `eth1` (`adapter 1`) و`eth2` (`adapter 2`) مخصصان دائماً لضلعي المثلث.
-- المنفذ `eth3` (`adapter 3`) يستخدم فقط على `R2` و`R4` و`R3` و`R7` للوصلتين الرابطتين بين المثلث الأوسط والمثلثين الجانبيين.
+| Port index | IOS interface | GNS3 adapter | GNS3 port | Use |
+| --- | --- | --- | --- | --- |
+| `0` | `FastEthernet0/0` | `0` | `0` | شبكة الـ LAN المتصلة بجهاز `VPCS` على جميع الراوترات |
+| `1` | `FastEthernet1/0` | `1` | `0` | الضلع الأول في المثلث |
+| `2` | `FastEthernet1/1` | `1` | `1` | الضلع الثاني في المثلث |
+| `3` | `FastEthernet2/0` | `2` | `0` | يستخدم فقط على `R2` و`R4` و`R3` و`R7` للوصلتين الرابطتين بين المثلث الأوسط والمثلثين الجانبيين |
 
 ## 4. خطة العنونة المشتركة بين المشروعين
 
 ### جدول الراوترات وشبكات الـ LAN والـ Loopback
 
-| Router | Role in `network_fac` (Multi-Area) | Area in `network_fac_single` (Single-Area) | Loopback `lo` and Router ID | LAN subnet | Router `eth0` IP | VPCS node and IP |
+| Router | Role in `network_fac` (Multi-Area) | Area in `network_fac_single` (Single-Area) | `Loopback0` and Router ID | LAN subnet | Router `FastEthernet0/0` IP | VPCS node and IP |
 | --- | --- | --- | --- | --- | --- | --- |
 | `R1` | Internal router in `area 0` | `area 0` | `1.1.1.1/32` | `192.168.1.0/24` | `192.168.1.1/24` | `PC1` `192.168.1.2/24` gw `192.168.1.1` |
-| `R2` | ABR for `area 0` and `area 1` (`lo` and `eth0` in `area 0`) | `area 0` (Internal router) | `2.2.2.2/32` | `192.168.2.0/24` | `192.168.2.1/24` | `PC2` `192.168.2.2/24` gw `192.168.2.1` |
-| `R3` | ABR for `area 0` and `area 2` (`lo` and `eth0` in `area 0`) | `area 0` (Internal router) | `3.3.3.3/32` | `192.168.3.0/24` | `192.168.3.1/24` | `PC3` `192.168.3.2/24` gw `192.168.3.1` |
+| `R2` | ABR for `area 0` and `area 1` (`Loopback0` and `FastEthernet0/0` in `area 0`) | `area 0` (Internal router) | `2.2.2.2/32` | `192.168.2.0/24` | `192.168.2.1/24` | `PC2` `192.168.2.2/24` gw `192.168.2.1` |
+| `R3` | ABR for `area 0` and `area 2` (`Loopback0` and `FastEthernet0/0` in `area 0`) | `area 0` (Internal router) | `3.3.3.3/32` | `192.168.3.0/24` | `192.168.3.1/24` | `PC3` `192.168.3.2/24` gw `192.168.3.1` |
 | `R4` | Internal router in `area 1` | `area 0` | `4.4.4.4/32` | `192.168.4.0/24` | `192.168.4.1/24` | `PC4` `192.168.4.2/24` gw `192.168.4.1` |
 | `R5` | Internal router in `area 1` | `area 0` | `5.5.5.5/32` | `192.168.5.0/24` | `192.168.5.1/24` | `PC5` `192.168.5.2/24` gw `192.168.5.1` |
 | `R6` | Internal router in `area 1` | `area 0` | `6.6.6.6/32` | `192.168.6.0/24` | `192.168.6.1/24` | `PC6` `192.168.6.2/24` gw `192.168.6.1` |
@@ -65,49 +70,51 @@
 
 | Link | Area in `network_fac` | Area in `network_fac_single` | Subnet | Endpoint A | Endpoint B |
 | --- | --- | --- | --- | --- | --- |
-| `R1` to `R2` | `area 0` | `area 0` | `10.0.12.0/30` | `R1` `eth1` `10.0.12.1/30` | `R2` `eth1` `10.0.12.2/30` |
-| `R1` to `R3` | `area 0` | `area 0` | `10.0.13.0/30` | `R1` `eth2` `10.0.13.1/30` | `R3` `eth1` `10.0.13.2/30` |
-| `R2` to `R3` | `area 0` | `area 0` | `10.0.23.0/30` | `R2` `eth2` `10.0.23.1/30` | `R3` `eth2` `10.0.23.2/30` |
-| `R2` to `R4` | `area 1` | `area 0` | `10.0.24.0/30` | `R2` `eth3` `10.0.24.1/30` | `R4` `eth3` `10.0.24.2/30` |
-| `R4` to `R5` | `area 1` | `area 0` | `10.0.45.0/30` | `R4` `eth1` `10.0.45.1/30` | `R5` `eth1` `10.0.45.2/30` |
-| `R4` to `R6` | `area 1` | `area 0` | `10.0.46.0/30` | `R4` `eth2` `10.0.46.1/30` | `R6` `eth1` `10.0.46.2/30` |
-| `R5` to `R6` | `area 1` | `area 0` | `10.0.56.0/30` | `R5` `eth2` `10.0.56.1/30` | `R6` `eth2` `10.0.56.2/30` |
-| `R3` to `R7` | `area 2` | `area 0` | `10.0.37.0/30` | `R3` `eth3` `10.0.37.1/30` | `R7` `eth3` `10.0.37.2/30` |
-| `R7` to `R8` | `area 2` | `area 0` | `10.0.78.0/30` | `R7` `eth1` `10.0.78.1/30` | `R8` `eth1` `10.0.78.2/30` |
-| `R7` to `R9` | `area 2` | `area 0` | `10.0.79.0/30` | `R7` `eth2` `10.0.79.1/30` | `R9` `eth1` `10.0.79.2/30` |
-| `R8` to `R9` | `area 2` | `area 0` | `10.0.89.0/30` | `R8` `eth2` `10.0.89.1/30` | `R9` `eth2` `10.0.89.2/30` |
+| `R1` to `R2` | `area 0` | `area 0` | `10.0.12.0/30` | `R1` `FastEthernet1/0` `10.0.12.1/30` | `R2` `FastEthernet1/0` `10.0.12.2/30` |
+| `R1` to `R3` | `area 0` | `area 0` | `10.0.13.0/30` | `R1` `FastEthernet1/1` `10.0.13.1/30` | `R3` `FastEthernet1/0` `10.0.13.2/30` |
+| `R2` to `R3` | `area 0` | `area 0` | `10.0.23.0/30` | `R2` `FastEthernet1/1` `10.0.23.1/30` | `R3` `FastEthernet1/1` `10.0.23.2/30` |
+| `R2` to `R4` | `area 1` | `area 0` | `10.0.24.0/30` | `R2` `FastEthernet2/0` `10.0.24.1/30` | `R4` `FastEthernet2/0` `10.0.24.2/30` |
+| `R4` to `R5` | `area 1` | `area 0` | `10.0.45.0/30` | `R4` `FastEthernet1/0` `10.0.45.1/30` | `R5` `FastEthernet1/0` `10.0.45.2/30` |
+| `R4` to `R6` | `area 1` | `area 0` | `10.0.46.0/30` | `R4` `FastEthernet1/1` `10.0.46.1/30` | `R6` `FastEthernet1/0` `10.0.46.2/30` |
+| `R5` to `R6` | `area 1` | `area 0` | `10.0.56.0/30` | `R5` `FastEthernet1/1` `10.0.56.1/30` | `R6` `FastEthernet1/1` `10.0.56.2/30` |
+| `R3` to `R7` | `area 2` | `area 0` | `10.0.37.0/30` | `R3` `FastEthernet2/0` `10.0.37.1/30` | `R7` `FastEthernet2/0` `10.0.37.2/30` |
+| `R7` to `R8` | `area 2` | `area 0` | `10.0.78.0/30` | `R7` `FastEthernet1/0` `10.0.78.1/30` | `R8` `FastEthernet1/0` `10.0.78.2/30` |
+| `R7` to `R9` | `area 2` | `area 0` | `10.0.79.0/30` | `R7` `FastEthernet1/1` `10.0.79.1/30` | `R9` `FastEthernet1/0` `10.0.79.2/30` |
+| `R8` to `R9` | `area 2` | `area 0` | `10.0.89.0/30` | `R8` `FastEthernet1/1` `10.0.89.1/30` | `R9` `FastEthernet1/1` `10.0.89.2/30` |
 
 ## 5. سلوكيات النظام وقواعد الضبط والحفظ
 
-تطبق القواعد التالية عند بناء الشبكتين وضبطهما وتشغيلهما على `GNS3 VM`:
+يبني `verify_network_fac.py` الشبكتين على compute `local` ويضبط كل راوتر بأوامر Cisco IOS:
 
-- **إنشاء الحاويات وتشغيلها وإيقافها بالتتابع.** تضاف عقد `FRRDockerLite` وتوقف وتشغل واحدة تلو الأخرى بدون تمرير `compute_id` يدوي عند الإنشاء لأن القالب مربوط مسبقاً بـ `GNS3 VM`. الإيقاف أو التشغيل الجماعي المتوازي لجميع حاويات Docker في لحظة واحدة قد يترك ربط `ubridge` أحادي الاتجاه بحالة `Init/-`، والتشغيل المتتابع يمنع ذلك.
-- **تثبيت الـ Router ID والـ Loopback معاً.** يوضع عنوان `X.X.X.X/32` على `interface lo` ويكتب `ospf router-id X.X.X.X` صراحة داخل `router ospf` لضمان عدم التقاط عنوان كارت آخر عند الإقلاع.
-- **ضبط منافذ الـ LAN والـ WAN في FRR 10.3.** يفعل `ip ospf passive` داخل `interface eth0` بدلاً من الأمر القديم `passive-interface eth0`، ويفعل `ip ospf network point-to-point` داخل `interface eth1` و`eth2` و`eth3` لإلغاء انتخاب `DR` و`BDR` والوصول لحالة `Full/-` مباشرة.
-- **الإعلان عن الشبكات داخل OSPF.** تذاع الشبكات داخل `router ospf` بصيغة `network <prefix/mask> area <area-id>`. في `network_fac` تتبع `lo` و`eth0` على `R2` و`R3` منطقة `area 0` بينما تتبع `R2 eth3` منطقة `area 1` وتتبع `R3 eth3` منطقة `area 2`. في `network_fac_single` تذاع جميع الشبكات على جميع الراوترات في `area 0`.
-- **حفظ الإعدادات الدائم.** ينفذ `write memory` داخل `vtysh` على كل راوتر لحفظ التكوين الموحد في `/etc/frr/frr.conf`، وينفذ `ip 192.168.X.2/24 192.168.X.1` متبوعاً بأمر `save` على كل جهاز `VPCS` لحفظ `startup.vpc` بحيث تبقى جميع الإعدادات بعد إغلاق المشروع وفتحه يوم المناقشة.
+- **إنشاء العقد.** يبحث السكربت وقت التشغيل عن قالب Dynamips صورته `c7200-adventerprisek9-mz.153-3.XB12.image` أو اسمه `c7200`. لا يثبت معرف هذا القالب في المشروع. تُنشأ أجهزة VPCS من القالب `19021f99-e36f-394d-b4a1-8aaa902ab9cc`. يرسل إنشاء كل عقدة `compute_id` بالقيمة `local`، ويشغل السكربت كل عقدة بنداء منفصل.
+- **العناوين ومعرف الراوتر.** يكتب `ip address` بالعنوان والقناع العشري على `Loopback0` وعلى منافذ FastEthernet. داخل `router ospf 1` يكتب `router-id X.X.X.X`.
+- **الواجهة الساكنة ووصلات WAN.** يكتب `passive-interface FastEthernet0/0` داخل `router ospf 1`. على كل منفذ WAN يكتب `ip ospf network point-to-point`. أوامر الواجهة لا تتضمن سطراً باسم `ip ospf cost`.
+- **التكلفة التي يفحصها السكربت.** في `show ip ospf interface brief` تكون التكلفة `1` على كل واجهة تشغل OSPF، بما فيها `Loopback0`. حالة `Loopback0` هي `LOOP` وحالة كل منفذ WAN هي `P2P`. إذا طبع الأمر المنطقة `0` يقرأها السكربت `0.0.0.0`.
+- **جمل network.** داخل `router ospf 1` تُكتب كل شبكة بقناع wildcard ورقم المنطقة، مثل `network 192.168.1.0 0.0.0.255 area 0` و`network 10.0.12.0 0.0.0.3 area 0` و`network 1.1.1.1 0.0.0.0 area 0`. تتبع منطقة كل سطر خطة المناطق في القسمين 3 و4.
+- **الحفظ.** ينهي السكربت ضبط الراوتر بالأمر `write memory`. على كل جهاز VPCS ينفذ `ip 192.168.X.2/24 192.168.X.1` ثم `save`.
 
 ## 6. أوامر الفحص والمقارنة بين Multi-Area وSingle-Area
 
-تستخدم الأوامر المقابلة في `FRR vtysh` لعرض عمل البروتوكول والمقارنة المباشرة على الراوتر `R2` بين المشروعين:
+أوامر الفحص في ملف الدكتور هي أوامر Cisco IOS. يشغلها السكربت على `R2` ثم `R3` ثم `R1` ثم `R4` حتى `R9`. يخزن نص الجار `FULL/  -` بالصورة `FULL/-`. الجدول التالي يثبت ما يجب أن يظهر على `R2`.
 
-| Command in `Practical Project.docx` | Equivalent command in `FRR vtysh` | Output in `network_fac` (Multi-Area on `R2`) | Output in `network_fac_single` (Single-Area on `R2`) |
-| --- | --- | --- | --- |
-| `show ip ospf neighbor` | `show ip ospf neighbor` | ثلاثة جيران `Full/-` هم `1.1.1.1` و`3.3.3.3` و`4.4.4.4` | نفس الجيران الثلاثة `Full/-` وهم `1.1.1.1` و`3.3.3.3` و`4.4.4.4` |
-| `show ip route ospf` | `show ip route ospf` و`show ip ospf route` | جميع شبكات الـ LAN التسع بالمسافة الإدارية `110`، وتظهر شبكات `Area 2` بالنوع `N IA` مع ظهور `R3` كـ `ABR` | جميع شبكات الـ LAN التسع بالمسافة الإدارية `110` وبنفس التكلفة، لكن جميعها من النوع `N` داخل `area 0.0.0.0` بدون أي `N IA` أو `ABR` |
-| `show ip ospf interface brief` | `show ip ospf interface` | `eth0` و`eth1` و`eth2` و`lo` في `0.0.0.0`، بينما `eth3` في `0.0.0.1` | جميع المنافذ `lo` و`eth0` و`eth1` و`eth2` و`eth3` في `0.0.0.0` |
-| `show ip protocols` | `show ip ospf` | يظهر `This router is an ABR` وعدد المناطق المتصلة `2` | لا يظهر سطر `ABR` ويكون عدد المناطق المتصلة `1` على جميع الراوترات التسعة |
-| `show ip ospf database` | `show ip ospf database` | قاعدة بيانات مقسمة لكل منطقة، تضم `3` فقط من `Router Link States` في `Area 0` و`4` في `Area 1` مع وجود `Summary Link States` من النوع الثالث | قاعدة بيانات واحدة مسطحة في `Area 0` تضم `9` من `Router Link States` لجميع الراوترات التسعة مع غياب `Summary Link States` تماماً |
-| `ping` | `ping 192.168.9.2 -c 3` من `PC1` و`PC4` | نجاح الوصول بين المناطق عبر `R2` و`R3` بنسبة فقد `0%` | نجاح الوصول عبر `Area 0` بنسبة فقد `0%` |
+| الأمر | ما يظهر في `network_fac` على `R2` | ما يظهر في `network_fac_single` على `R2` |
+| --- | --- | --- |
+| `show ip ospf neighbor` | ثلاثة جيران بحالة `FULL/-` هم `1.1.1.1` و`3.3.3.3` و`4.4.4.4` | الجيران الثلاثة أنفسهم بحالة `FULL/-` |
+| `show ip route ospf` | ثمانية مسارات LAN بعيدة بالمسافة `110`، ويحتوي الجدول مسارات رمزها `O IA`. يسجل السكربت تكلفة `192.168.9.0/24` ولا يشترط لها رقماً ثابتاً | ثمانية مسارات LAN بعيدة بالمسافة `110`، والجدول خالٍ من الرمز `O IA`. يسجل السكربت تكلفة `192.168.9.0/24` ولا يشترط لها رقماً ثابتاً |
+| `show ip ospf interface brief` | `Lo0` و`Fa0/0` و`Fa1/0` و`Fa1/1` في المنطقة `0.0.0.0` بتكلفة `1`، و`Fa2/0` في المنطقة `0.0.0.1` بتكلفة `1`. حالة `Lo0` هي `LOOP` وحالة منافذ WAN هي `P2P` | المنافذ الخمسة في المنطقة `0.0.0.0` بتكلفة `1`. حالة `Lo0` هي `LOOP` وحالة منافذ WAN هي `P2P` |
+| `show ip protocols` | `Router ID 2.2.2.2`، والسطر `Number of areas in this router is 2`، وقائمة `Passive Interface(s)` تساوي `FastEthernet0/0`، والسطر `It is an area border router` موجود | `Router ID 2.2.2.2`، والسطر `Number of areas in this router is 1`، وقائمة `Passive Interface(s)` تساوي `FastEthernet0/0`، والسطر `It is an area border router` غائب |
+| `show ip ospf database` | عنوان `Router Link States` في `Area 0.0.0.0` من `1.1.1.1` و`2.2.2.2` و`3.3.3.3`، وفي `Area 0.0.0.1` من `2.2.2.2` و`4.4.4.4` و`5.5.5.5` و`6.6.6.6`. عنوان `Summary Net Link States` موجود في المنطقتين وعدد سطوره أكبر من صفر | عنوان `Router Link States` في `Area 0.0.0.0` من `1.1.1.1` حتى `9.9.9.9`. عدد سطور `Summary Net Link States` يساوي صفر |
+| `ping 192.168.9.2 -c 3` من `PC1` ومن `PC4` | ثلاثة ردود `bytes from 192.168.9.2 icmp_seq=` ونسبة فقد `0%` | ثلاثة ردود `bytes from 192.168.9.2 icmp_seq=` ونسبة فقد `0%` |
 
-## 7. سيناريو سقوط الوصلة وعزل الأعطال بين التصميمين
+يقبل السكربت رقم المنطقة `0` في عنوان `show ip ospf database` على أنه `0.0.0.0`، كما يفعل في `show ip ospf interface brief`. يفحص أوامر العرض الخمسة على الراوترات التسعة، ويفحص `ping` لكل زوج من أزواج الـ LAN الستة والثلاثين.
 
-تأخذ كل واجهة Ethernet في `FRR 10.3` قيمة `Cost: 10` افتراضياً وتأخذ واجهة `lo` قيمة `Cost: 0`. عند اختبار سقوط الضلع المباشر بين `R1` و`R2` على الشبكة `10.0.12.0/30`:
+## 7. سيناريو سقوط الوصلة بين R1 وR2
 
-1. **قبل العطل.** يصل `R1` إلى شبكة `192.168.2.0/24` مباشرة عبر `10.0.12.2` على `eth1` بتكلفة إجمالية `[110/20]` وهي مجموع `10` لمنفذ `R1 eth1` و`10` لمنفذ `R2 eth0`، وينجح `ping 192.168.2.2` من `PC1`.
-2. **إحداث العطل أثناء المناقشة.** لتقارب فوري في أقل من ثانية أمام الدكتور ينفذ أمر `shutdown` على `eth1` في كل من `R1` و`R2` معاً، لأن عمل Suspend للوصلة من لوحة GNS3 أو إغلاق طرف واحد فقط يبقي حالة الكارت مرفوعة على الطرف الآخر داخل `ubridge` فينتظر OSPF انتهاء مؤقت `Dead Time` ومدته `40` ثانية قبل تحويل مسار الرجوع.
-3. **اختيار المسار البديل.** يولد الراوتر `Router LSA` جديد من النوع الأول ويشغل خوارزمية Dijkstra SPF ليحسب أقل تكلفة تراكمية، فيثبت المسار البديل عبر `R3` من خلال `10.0.13.2` على `eth2` بتكلفة `[110/30]` ويستمر `ping 192.168.2.2` من `PC1` بنسبة فقد `0%`، ثم يعود المسار المباشر `[110/20]` بعد `no shutdown`.
-4. **فرق نطاق تأثر الشبكة عند الأعطال.** في `network_fac_single` يؤدي سقوط أي وصلة داخلية مثل `R4` إلى `R5` إلى إغراق `Router LSA` من النوع الأول لكل الراوترات التسعة وإعادة حساب خوارزمية Dijkstra كاملة على جميع الراوترات. في `network_fac` ينحصر إغراق `Router LSA` وإعادة حساب الشجرة الكاملة داخل `Area 1` فقط دون إزعاج راوترات `Area 0` و`Area 2`.
+الوصلات الثلاث في المثلث الأوسط داخل `area 0` في المشروعين، لذلك يطبق السكربت فحص المسار نفسه على `network_fac` وعلى `network_fac_single`. يسقط وصلة `R1 FastEthernet1/0` إلى `R2 FastEthernet1/0` على الشبكة `10.0.12.0/30`:
+
+1. **قبل العطل.** على `R1` يكون مسار `192.168.2.0/24` هو `[110/2] via 10.0.12.2 FastEthernet1/0`. من `PC1` ينجح `ping 192.168.2.2 -c 3` بنسبة فقد `0%`. إذا فشل المسار أو الـ ping يتوقف الفحص قبل تنفيذ `shutdown`.
+2. **إسقاط الوصلة.** يرسل السكربت إلى `R1` ثم إلى `R2` الأوامر `configure terminal` و`interface FastEthernet1/0` و`shutdown` و`end`. لا يرسل `write memory` أثناء هذا الفحص.
+3. **المسار البديل والعودة.** خلال 20 ثانية يصبح مسار `192.168.2.0/24` على `R1` هو `[110/3] via 10.0.13.2 FastEthernet1/1`، وينجح `ping 192.168.2.2 -c 3` من `PC1` بنسبة فقد `0%`. ثم يرسل `no shutdown` إلى `FastEthernet1/0` على الطرفين. خلال 35 ثانية يعود الجار `2.2.2.2` إلى الحالة `FULL/-` ويعود المسار `[110/2] via 10.0.12.2 FastEthernet1/0`، وينجح الـ ping بعد العودة بنسبة فقد `0%`.
 
 ## 8. قواعد الفريق والتقييم وتوثيق التحقق
 
