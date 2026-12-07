@@ -9,12 +9,17 @@
 *.md5sum
 
 # GNS3 rebuilds these when a node starts. Saved configs stay.
-project-files/**/*_iomem
-project-files/**/*_bootflash
-project-files/**/*_lock
-project-files/**/*_rommon_vars
-project-files/**/*.ghost
-project-files/**/ilt_*
-project-files/**/*.log
-project-files/**/*_log.txt
-project-files/**/*_stdout.txt
+# A bare name matches inside network_fac/ and network_fac_single/.
+# A pattern that starts with project-files/ does not.
+*_iomem
+*_bootflash
+*_lock
+*_rommon_vars
+*.ghost
+ilt_*
+*.log
+*_log.txt
+*_stdout.txt
+
+# Generated graph cache.
+graphify-out/cache/ast/
