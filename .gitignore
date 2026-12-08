@@ -21,5 +21,13 @@ ilt_*
 *_log.txt
 *_stdout.txt
 
-# Generated graph cache.
-graphify-out/cache/ast/
+# Generated graph cache and local agent tooling.
+# A checkout should open the GNS3 projects without these.
+graphify-out/
+.cursor/
+.serena/
+artifacts/
+AGENTS.md
+
+# IOS image stays on each machine. Teammates already have it.
+Cisco 7200 153-3.XB12/
